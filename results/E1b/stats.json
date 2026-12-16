@@ -579,7 +579,7 @@
     "rot 30",
     "rot 90"
   ],
-  "frame": "/Users/hongtaeyang/Desktop/\u1100\u1169\u11bc\u1107\u116e/\u1109\u116e\u110b\u1165\u11b8 \u110c\u1161\u1105\u116d/2026 2\u1112\u1161\u11a8\u1100\u1175/cv-term-project/data/set1_frames/frame_002.jpg",
+  "frame": "data/set1_frames/frame_002.jpg",
   "ratio": 0.75,
   "final": {
     "n_scales": 3,

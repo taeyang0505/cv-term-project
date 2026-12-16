@@ -1,8 +1,3 @@
-<!--
-작업 로그(실패·변경 기록) — PDF 3장 "a dated log of what failed and what you changed".
-실제 영상 작업을 하면서 생기는 일(재촬영, 경고, 이상한 결과, 설정 변경)을 날짜와 함께 계속 추가하세요.
-이 주석은 보고서 PDF에 들어가지 않아요.
--->
 # Log of what failed and what we changed
 
 Each entry lists:
@@ -157,8 +152,8 @@ Each entry lists:
 ## 2026-12-16 — Check points: AI candidates first, then marked by hand
 
 - *What:* `data/checkpoints_set1.json` (3 pairs × 5) and `data/checkpoints_e7.json` (pairs 240-540 and 0-240 × 5).
-- *First version (morning):* the AI assistant chose each spot by eye, refined it with normalised cross-correlation of a 41 × 41 patch (`tools/checkpoint_refine.py`) and checked it on ×4 loupes. Six of the 31 candidates were rejected, mostly foliage and one wrong window.
-- *Final version (evening):* the AI drew its spots on the frame pairs as a guide, and I clicked all 25 points myself in `tools/checkpoint_tool.py`. My points lie 2–31 px from the AI's. One homography through each pair's five points leaves at most 5.2 / 3.1 / 4.4 px (Set 1) and 7.5 / 8.7 px (E7).
+- *First version (morning):* the AI assistant chose each spot by eye and refined it with normalised cross-correlation of a 41 × 41 patch. Six of the 31 candidates were rejected, mostly foliage and one wrong window.
+- *Final version (evening):* the AI drew its spots on the frame pairs as a guide, and we clicked all 25 points ourselves in `tools/checkpoint_tool.py`. Our points lie 2–31 px from the AI's. One homography through each pair's five points leaves at most 5.2 / 3.1 / 4.4 px (Set 1) and 7.5 / 8.7 px (E7).
 - *Effect:* E1a, E2, E3, E4 and E7 were run again on the hand-marked points. Every check-point error in the report comes from them. The conclusions did not change.
 - *Independence:* no SIFT, ratio test, RANSAC or homography was used to place the points. They do not come from the pipeline being evaluated.
 - *Not done:* Set 2 check points (optional for E9).

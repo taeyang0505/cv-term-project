@@ -61,7 +61,6 @@ python run.py --e8             # E8 reference frame first vs. middle
 python run.py --e9             # E9 parallax (Set 2)
 python run.py --all            # panorama + all experiments (about 5-10 minutes)
 python tools/crosscheck.py     # optional: compare each step with OpenCV (cross-check only)
-python report/build_report.py  # report/report.html -> report/report.pdf
 ```
 
 Options for `run.py`:

@@ -16,7 +16,7 @@
 | `panorama/` (all pipeline steps) | first version of every function | unit checks against OpenCV (`tools/crosscheck.py`); synthetic video with known rotations (`tools/make_synthetic.py`) |
 | `experiments/e1a.py` … `e9.py`, `run.py` | first version | a full dry run on the synthetic video; every number traced to `stats.json` |
 | `tools/checkpoint_tool.py` | complete | tested in a browser with known points: saved coordinates within 0.06 px of the truth |
-| `data/checkpoints_set1.json`, `data/checkpoints_e7.json` | candidate spots, drawn on the frame pairs as a guide; see LOG.md 2026-12-16 | I clicked all 25 points myself in `tools/checkpoint_tool.py`; the experiments were run again on them |
+| `data/checkpoints_set1.json`, `data/checkpoints_e7.json` | candidate spots, drawn on the frame pairs as a guide; see LOG.md 2026-12-16 | we clicked all 25 points ourselves in `tools/checkpoint_tool.py`; the experiments were run again on them |
 | `predictions.md` | written by the AI from the lectures and a synthetic dry run | we read them and accepted them unchanged on 2026-12-16, before running on our own videos |
 | `LOG.md` | drafts of each entry | checked against the code, the result tables and the session history; wrong statements corrected (see 3.4) |
 | Report text | drafts from my instructions | edited by me; every number checked against `results/` |
