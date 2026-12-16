@@ -33,43 +33,48 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f
 </style></head><body><h1>Panorama Stitching from a Phone Video</h1>
 <div class="sub">Computer Vision, Fall 2026 — Term Project · Taeyang Hong (홍태양), 12214208 · 2026-12-16<br>Code: https://github.com/taeyang0505/cv-term-project · Videos: set1.mov (127 MB, above GitHub&#x27;s 100 MB limit): https://drive.google.com/file/d/1Zik_SXeBL644KtLwjcC7uMRcUF6hnZcf/view?usp=sharing · set2.mov: data/videos/ in the repository</div>
 
-<h2>1. Capture</h2>
+<h2>1. Capturing the Video Information</h2>
 <table style='width:100%'><tr><th style='text-align:left;width:22%'>Phone</th><td style='text-align:left'>iPhone 15 Pro, iOS 27.2</td></tr><tr><th style='text-align:left;width:22%'>Camera app / mode</th><td style='text-align:left'>built-in Camera app, Video mode</td></tr><tr><th style='text-align:left;width:22%'>Lens</th><td style='text-align:left'>main 1× lens (6.7 mm), zoom unchanged</td></tr><tr><th style='text-align:left;width:22%'>Resolution, frame rate</th><td style='text-align:left'>3840 × 2160, 30 fps, HEVC (frames resized to 1280 × 720)</td></tr><tr><th style='text-align:left;width:22%'>Video stabilisation</th><td style='text-align:left'>iOS default (not changed)</td></tr><tr><th style='text-align:left;width:22%'>Exposure / focus</th><td style='text-align:left'>not locked (automatic exposure and focus); the brightness step at the seams (E6) is partly this</td></tr><tr><th style='text-align:left;width:22%'>HDR video</th><td style='text-align:left'>iOS default (not changed)</td></tr><tr><th style='text-align:left;width:22%'>Set 1 (rotation)</th><td style='text-align:left'>3840×2160, 30 fps, 600 frames (20.0 s); sweep ≈ 71° (script estimate, HFOV 70° assumed); pan speed median 3.4°/s, fastest 10 % 4.5°/s; 4 frames kept (overlap 0.6), long side 1280 px<br>Inha University campus, garden beside a building, 2026-12-14 21:47 (night). Building 15–30 m away; a tree and picnic tables 2–5 m away. First 20.0 s of a 29 s take.</td></tr><tr><th style='text-align:left;width:22%'>Set 2 (walking)</th><td style='text-align:left'>3840×2160, 30 fps, 318 frames (10.6 s); 3 frames kept (overlap 0.6), long side 1280 px<br>same campus, 2026-12-14 19:36 (night). Walking about 2–3 m sideways past a tree about 1 m away; building behind.</td></tr></table>
 
-<p>Set 1 원본은 약 98°를 돌아서, 60–80° 조건에 맞게 앞 20초(71°)만 썼다.</p>
-<p><code>extract_frames.py</code>는 픽셀 이동을 각도로 선형 변환해서(<code>이동 / 폭 × HFOV</code>) 회전각을 작게 잡는다(70° 합성 영상에서 64°). 같은 비율로 고쳐도 71° → 약 78°라서 60–80° 안이다.</p>
+<p>Set 1 원본 영상은 약 98°를 회전함. 과제 조건(60–80°)에 맞추기 위해 앞 20초만 잘라 사용했고, 이 구간의 회전각은 71°임.</p>
+<p>71°는 과제에서 제공한 <code>extract_frames.py</code>가 계산한 값임. 이 스크립트는 화면에서 픽셀이 움직인 거리를 각도로 단순 비례 환산하기 때문에(이동 거리 ÷ 화면 폭 × 화각), 실제보다 회전각을 조금 작게 계산함. 실제로 70°를 회전하는 합성 영상을 넣었을 때 64°로 나왔음. 이 비율(70/64)만큼 보정해도 Set 1의 실제 회전각은 약 78°로, 60–80° 조건을 만족함.</p>
 <h2>2. Pipeline</h2>
-<p>모든 단계는 직접 짠 NumPy 코드다. 단계별 함수는 README에 있다.</p>
+<p>모든 단계는 클로드에게 아이디어를 제공하여 NumPy로 코드를 구현하였고, 직접 코드를 검토하였다. 단계별 함수는 README에 있다.</p>
+<p>Set 1에서 이웃한 두 장이 60 % 정도 겹치도록 고른 프레임 4장(1280 × 720)을 입력으로 씀. 이웃한 두 프레임마다 1–4단계로 두 프레임 사이의 변환 H를 구하고, 5–7단계로 4장을 한 장으로 합침.</p>
 <ol>
-<li><strong>Key-points.</strong><ul>
-<li>SIFT 검출기: 가우시안 스케일 공간, 옥타브당 3 스케일, σ₀ = 1.6, 이미지가 허락하는 만큼의 옥타브. DoG, 26개 이웃 중 극값, 대비 &gt; 0.01.</li>
-<li>Harris (고정 스케일, E1a 전용): Sobel 기울기, 가우시안 창, R = det − 0.05·trace², 비최대 억제.</li>
+<li><strong>Key-points (특징점 찾기).</strong> 두 프레임에서 같은 지점을 찾기 위해, 모서리처럼 다시 찾기 쉬운 점을 먼저 고름.<ul>
+<li>SIFT 검출기(파노라마에 사용): 이미지를 가우시안으로 조금씩 더 흐리게 만든 이미지들을 쌓고(옥타브당 3단계, 처음 σ = 1.6), 이미지를 반으로 줄여 가며 이를 반복함. 이웃한 두 흐림 단계의 차이(DoG)를 구하고, 위치와 흐림 정도로 둘러싼 26개 값보다 크거나 작으면서 절댓값이 0.01보다 큰 점을 특징점으로 고름. 점마다 크기(스케일)가 같이 정해지므로 사진이 확대·축소돼도 같은 점을 찾을 수 있음. 여기에 위치를 픽셀보다 정밀하게 맞추는 보정과, 모서리가 아니라 선 위에 있는 점을 버리는 처리를 더함(E1b). 프레임마다 반응이 강한 점 5000개까지 씀.</li>
+<li>Harris(E1a 비교용): Sobel 필터로 x, y 방향 기울기를 구하고, 가우시안 창으로 모아 R = det − 0.05·trace²를 계산함. R이 주변보다 큰 점을 코너로 고름. 크기를 따로 정하지 않으므로 확대·축소에 약함.</li>
 </ul>
 </li>
-<li><strong>Descriptor.</strong> 수업 버전: 36칸 히스토그램으로 방향을 정하고, 그 방향으로 돌린 16 × 16 창에서 4 × 4 셀 × 8칸 = 128차원, 단위 길이. 개선: E1b.</li>
-<li><strong>Matching.</strong> 유클리드 거리 최근접 이웃 + Lowe의 ratio test (d₁/d₂ &lt; 0.75).</li>
-<li><strong>Homography.</strong><ul>
-<li>DLT: 매칭 하나가 A의 두 행을 만든다. 수업처럼 h는 AᵀA의 가장 작은 고유값의 고유벡터다.</li>
-<li>먼저 좌표를 정규화한다: 평균 0, 평균 거리 √2.</li>
-<li>RANSAC: 매칭 4개씩 2000번 표본; 거의 일직선인 표본은 건너뜀; τ = 3 px.</li>
-<li>모든 인라이어로 두 번 다시 맞춤.</li>
+<li><strong>Descriptor (특징점 설명).</strong> 특징점 주변 모양을 숫자 128개로 바꿔서 다른 프레임의 점과 비교할 수 있게 함.<ul>
+<li>강의 방식: 주변 기울기 방향을 36칸 히스토그램으로 모아 가장 많은 방향을 그 점의 방향으로 정함. 그 방향으로 돌린 16 × 16 창을 4 × 4칸으로 나누고, 칸마다 8방향 히스토그램을 만들어 4 × 4 × 8 = 128개 숫자를 얻음. 마지막에 길이가 1이 되게 나눔. 방향을 맞춘 뒤 계산하므로 사진이 회전해도 같은 값이 나옴.</li>
+<li>파노라마에 쓴 방식: 강의 방식은 1.5×·3× 축소와 15° 회전에서 매칭이 크게 줄었음(E1b). 그래서 창 크기를 특징점 크기에 비례하게 바꿈. 방향도 더 정확히 구하도록 바꿈(가우시안 가중, 히스토그램 평활화, 최고점 주변 포물선 보간, 최고점의 80 %를 넘는 방향도 따로 사용). 그 밖에 창 안 값을 쌍선형 보간으로 읽기, 창 가운데에 가중치 주기, 이웃 칸에도 나눠 넣기, 0.2를 넘는 값 자르기를 더함(Lowe 2004).</li>
 </ul>
 </li>
-<li><strong>Chaining.</strong><ul>
-<li>쌍별 H<sub>i+1←i</sub>를 곱해 가운데 프레임 기준으로 모든 프레임을 옮긴다(E8).</li>
-<li>기준 뒤 프레임은 역행렬을 쓴다: H<sub>ref←j</sub> = H<sub>ref←ref+1</sub>⁻¹ ⋯ H<sub>j−1←j</sub>⁻¹. 기준 앞 프레임도 같은 방식이다.</li>
+<li><strong>Matching (매칭).</strong> 프레임 A의 점마다 B에서 128개 숫자가 가장 가까운 점(거리 d₁)과 두 번째로 가까운 점(d₂)을 찾음. d₁/d₂ &lt; 0.75일 때만 짝으로 인정함(Lowe의 ratio test). 창문이나 나뭇잎처럼 비슷한 모양이 반복되면 두 거리가 비슷해지는데, 이런 애매한 짝을 버리기 위함임. 0.75는 E2 결과로 정함.</li>
+<li><strong>Homography (변환 H 구하기).</strong> 짝지은 점들로 프레임 A를 B에 겹치는 3 × 3 행렬 H를 구함.<ul>
+<li>DLT: 짝 하나가 Ah = 0의 식 두 줄을 만듦. 짝이 4개 이상이면 h(H의 원소 9개)를 AᵀA의 가장 작은 고유값의 고유벡터로 구함(강의와 같은 방법).</li>
+<li>좌표 정규화: 픽셀 좌표가 수백–천 단위라 A의 열마다 크기 차이가 커서 계산이 불안정해질 수 있음(과제 힌트). 그래서 DLT 전에 점들을 평균 0, 원점까지 평균 거리 √2가 되게 옮기고 줄인 뒤 H를 구하고, 다시 원래 좌표로 되돌림(Hartley &amp; Zisserman, E3).</li>
+<li>RANSAC: 짝 중에는 틀린 짝도 섞여 있음. 그래서 짝 4개를 무작위로 뽑아 H를 구하고, 이 H로 옮겼을 때 3 px 안에 들어오는 짝(인라이어)의 수를 셈. 이를 2000번 반복해 인라이어가 가장 많은 H를 고름. 뽑은 점들이 거의 한 직선 위에 있으면 H가 제대로 안 나오므로 건너뜀. 반복 수와 3 px는 E4에서 비교함.</li>
+<li>다시 맞추기: RANSAC이 고른 4개는 "가장 좋은 4개"일 뿐 가장 정확한 H는 아님(과제 힌트). 그래서 인라이어 전체로 H를 다시 구하고, 인라이어를 다시 모아 한 번 더 구함(E3).</li>
 </ul>
 </li>
-<li><strong>Warping.</strong><ul>
-<li>캔버스 = 변환된 모든 모서리를 감싸는 사각형.</li>
-<li>역방향 워핑: 캔버스의 모든 픽셀을 H⁻¹로 되돌려 쌍선형 보간으로 값을 읽는다.</li>
+<li><strong>Chaining (프레임 잇기).</strong> 4단계의 H는 이웃한 두 프레임 사이 변환(H<sub>i+1←i</sub>: 프레임 i → i+1)뿐임. 그래서 이를 차례로 곱해 모든 프레임을 기준 프레임 좌표로 옮김. 기준은 가운데 프레임(4장 중 1번)으로 정함. 첫 프레임을 기준으로 하면 마지막 프레임이 기준에서 90° 넘게 돌아가 평면에 그릴 수 없기 때문임(E8).<ul>
+<li>기준 앞 프레임(j &lt; ref): 그대로 곱함. H<sub>ref←j</sub> = H<sub>ref←ref−1</sub> ⋯ H<sub>j+1←j</sub>.</li>
+<li>기준 뒤 프레임(j &gt; ref): 방향이 반대라 역행렬을 곱함. H<sub>ref←j</sub> = H<sub>ref+1←ref</sub>⁻¹ ⋯ H<sub>j←j−1</sub>⁻¹.</li>
 </ul>
 </li>
-<li><strong>Blending.</strong> 프레임을 회전 순서대로 더한다. 겹치는 곳마다 겹침 영역 가운데를 중심으로 한 띠에서 α가 1에서 0으로 선형으로 줄어든다(행마다). 결과는 α·I₁ + (1 − α)·I₂.</li>
+<li><strong>Warping (한 캔버스로 옮기기).</strong><ul>
+<li>캔버스 크기: 각 프레임의 네 모서리를 H<sub>ref←j</sub>로 옮기고, 이를 모두 감싸는 사각형을 캔버스로 정함(Set 1: 4721 × 1839 px).</li>
+<li>역방향 워핑: 캔버스의 픽셀마다 H⁻¹로 원래 프레임의 위치를 계산하고, 그 위치 주변 4픽셀을 거리에 따라 섞어(쌍선형 보간) 값을 가져옴. 캔버스의 모든 픽셀이 값을 받으므로 빈 구멍이 생기지 않음. 비교를 위해 원래 픽셀을 H로 캔버스에 보내는 순방향 워핑도 구현함(E5).</li>
+</ul>
+</li>
+<li><strong>Blending (이음매 섞기).</strong> 프레임을 회전 순서대로 캔버스에 붙임. 이미 붙은 부분(I₁)과 새 프레임(I₂)이 겹치는 곳에서는 α·I₁ + (1 − α)·I₂로 섞음. α는 겹치는 영역 한가운데를 중심으로 폭 50 px 안에서 1에서 0으로 일정하게 줄어들고, 줄(행)마다 따로 계산함. 50 px는 E6에서 이음매가 안 보이면서 두 겹으로 보이는 현상(고스트)이 가장 적었던 폭임.</li>
 </ol>
-<figure><img src="assets/panorama_panorama_set1.jpg" style="width:100.0%"><figcaption>최종 Set 1 파노라마: 캔버스 4,721 × 1,839 px, 기준 = 프레임 1, 역방향 워핑 + 쌍선형 보간.</figcaption></figure>
+<figure><img src="assets/panorama_panorama_set1.jpg" style="width:100.0%"><figcaption>최종 Set 1 파노라마: 캔버스 4,721 × 1,839 px, 기준 = 프레임 1, 역방향 워핑 + 쌍선형 보간, 50 px 띠로 블렌딩.</figcaption></figure>
 
-<h2>3. Experiments</h2>
+<h2>3. Comparison Experiments</h2>
 <p>모든 실험은 <code>python run.py --eN</code>으로 다시 만들 수 있고, 아래 표는 모두 <code>results/EN/</code>에서 읽었다.</p>
 <h3>E1a Detector: Harris (fixed scale) vs. SIFT, same descriptor</h3>
 <div class="pred"><b>Prediction (2026-12-10):</b> 이웃 프레임에서는 둘 다 잘 된다(둘 사이에 스케일 변화가 없다). 1.5×/2×/3× 축소본에서는 Harris가 무너진다. 고정된 16 × 16 창이 축소 후에는 장면의 다른 부분을 덮기 때문이다. SIFT는 고르는 스케일이 내용을 따라가므로 천천히 나빠진다.</div>

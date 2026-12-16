@@ -46,7 +46,7 @@ class PipelineConfig:
     reference: object = "middle"        # "middle" | "first" | frame index
     warp: str = "inverse"               # "inverse" | "forward"
     interp: str = "bilinear"            # "bilinear" | "nearest"
-    band: object = "overlap"            # 0 | 10 | 50 | 200 | "overlap"
+    band: object = 50                   # 0 | 10 | 50 | 200 | "overlap"; 50 chosen in E6
 
     def changed(self, **kw):
         return replace(self, **kw)

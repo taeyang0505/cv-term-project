@@ -9,3 +9,4 @@
 2026-12-16 06:35:49  e7  125.9s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
 2026-12-16 06:36:03  e8  13.7s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
 2026-12-16 06:36:09  e9  6.6s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 19:07:07  panorama  19.3s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data

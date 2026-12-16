@@ -97,12 +97,12 @@
       ]
     ],
     "time_s": {
-      "features": 1.25030055642128e-07,
-      "pairs": 1.2206764579750597,
-      "warp": 1.7681166669353843,
-      "blend": 0.5028681670082733
+      "features": 8.312053978443146e-08,
+      "pairs": 1.240904999896884,
+      "warp": 1.7622260001953691,
+      "blend": 0.5157488340046257
     },
-    "config": "PipelineConfig(detector='sift', sift=SiftConfig(n_scales=3, sigma0=1.6, sigma_n=0.5, n_octaves=0, contrast_thr=0.01, border=5, max_kp=0, double_image=False, subpixel=True, edge_ratio=10.0, ori_gauss=True, ori_smooth=True, ori_interp=True, multi_ori=True, desc_scale=True, desc_bilinear=True, desc_gauss=True, desc_trilinear=True, desc_clip=0.2, rootsift=False), max_kp=5000, ratio=0.75, mutual=False, ransac_iters=2000, tau=3.0, normalize=True, refit=True, check_degenerate=True, solver='eig', adaptive=False, seed=0, reference='middle', warp='inverse', interp='bilinear', band='overlap')"
+    "config": "PipelineConfig(detector='sift', sift=SiftConfig(n_scales=3, sigma0=1.6, sigma_n=0.5, n_octaves=0, contrast_thr=0.01, border=5, max_kp=0, double_image=False, subpixel=True, edge_ratio=10.0, ori_gauss=True, ori_smooth=True, ori_interp=True, multi_ori=True, desc_scale=True, desc_bilinear=True, desc_gauss=True, desc_trilinear=True, desc_clip=0.2, rootsift=False), max_kp=5000, ratio=0.75, mutual=False, ransac_iters=2000, tau=3.0, normalize=True, refit=True, check_degenerate=True, solver='eig', adaptive=False, seed=0, reference='middle', warp='inverse', interp='bilinear', band=50)"
   },
   "set2": {
     "frames": [
@@ -175,11 +175,11 @@
       ]
     ],
     "time_s": {
-      "features": 4.202593117952347e-08,
-      "pairs": 0.68682116700802,
-      "warp": 0.5541897499933839,
-      "blend": 0.1796078330371529
+      "features": 1.671724021434784e-07,
+      "pairs": 0.7120609160047024,
+      "warp": 0.599907249910757,
+      "blend": 0.18663241690956056
     },
-    "config": "PipelineConfig(detector='sift', sift=SiftConfig(n_scales=3, sigma0=1.6, sigma_n=0.5, n_octaves=0, contrast_thr=0.01, border=5, max_kp=0, double_image=False, subpixel=True, edge_ratio=10.0, ori_gauss=True, ori_smooth=True, ori_interp=True, multi_ori=True, desc_scale=True, desc_bilinear=True, desc_gauss=True, desc_trilinear=True, desc_clip=0.2, rootsift=False), max_kp=5000, ratio=0.75, mutual=False, ransac_iters=2000, tau=3.0, normalize=True, refit=True, check_degenerate=True, solver='eig', adaptive=False, seed=0, reference='middle', warp='inverse', interp='bilinear', band='overlap')"
+    "config": "PipelineConfig(detector='sift', sift=SiftConfig(n_scales=3, sigma0=1.6, sigma_n=0.5, n_octaves=0, contrast_thr=0.01, border=5, max_kp=0, double_image=False, subpixel=True, edge_ratio=10.0, ori_gauss=True, ori_smooth=True, ori_interp=True, multi_ori=True, desc_scale=True, desc_bilinear=True, desc_gauss=True, desc_trilinear=True, desc_clip=0.2, rootsift=False), max_kp=5000, ratio=0.75, mutual=False, ransac_iters=2000, tau=3.0, normalize=True, refit=True, check_degenerate=True, solver='eig', adaptive=False, seed=0, reference='middle', warp='inverse', interp='bilinear', band=50)"
   }
 }

@@ -23,7 +23,7 @@ All steps are our own NumPy code. One function per step is listed in the README.
 1. **Key-points.**
     - SIFT detector: Gaussian scale space, 3 scales per octave, σ₀ = 1.6, as many octaves as the image allows. DoG, extrema among the 26 neighbours, contrast > 0.01.
     - Harris (fixed scale, E1a only): Sobel gradients, Gaussian window, R = det − 0.05·trace², non-maximum suppression.
-2. **Descriptor.** Lecture version: orientation from a 36-bin histogram; a 16 × 16 window turned to that orientation; 4 × 4 cells × 8 bins = 128-D, unit length. Improvements: E1b.
+2. **Descriptor.** Lecture version: orientation from a 36-bin histogram; a 16 × 16 window turned to that orientation; 4 × 4 cells × 8 bins = 128-D, unit length. The panorama uses the improved version from E1b (window scaled with the key-point, better orientation, soft binning, 0.2 clipping).
 3. **Matching.** Nearest neighbour in Euclidean distance with Lowe's ratio test (d₁/d₂ < 0.75).
 4. **Homography.**
     - DLT: each match gives two rows of A; h is the eigenvector of AᵀA with the smallest eigenvalue, as in the lecture.
@@ -32,13 +32,13 @@ All steps are our own NumPy code. One function per step is listed in the README.
     - Refit on all inliers, twice.
 5. **Chaining.**
     - Pairwise H<sub>i+1←i</sub> are composed to every frame from the middle frame (E8).
-    - Frames after the reference use inverses: H<sub>ref←j</sub> = H<sub>ref←ref+1</sub>⁻¹ ⋯ H<sub>j−1←j</sub>⁻¹, and the frames before it are handled likewise.
+    - Frames before the reference (j < ref): H<sub>ref←j</sub> = H<sub>ref←ref−1</sub> ⋯ H<sub>j+1←j</sub>. Frames after it (j > ref) need inverses: H<sub>ref←j</sub> = H<sub>ref+1←ref</sub>⁻¹ ⋯ H<sub>j←j−1</sub>⁻¹.
 6. **Warping.**
     - Canvas = bounding box of all warped corners.
     - Inverse warping: every canvas pixel is mapped back by H⁻¹ and sampled bilinearly.
-7. **Blending.** Frames are added in sweep order. In each overlap, α falls linearly from 1 to 0 across a band centred at the middle of the overlap, row by row; the result is α·I₁ + (1 − α)·I₂.
+7. **Blending.** Frames are added in sweep order. In each overlap, α falls linearly from 1 to 0 across a 50 px band centred at the middle of the overlap (chosen in E6), row by row; the result is α·I₁ + (1 − α)·I₂.
 
-{{fig:panorama/panorama_set1.jpg|Final Set 1 panorama: {{num:panorama/stats.json|set1.canvas.0|d}} × {{num:panorama/stats.json|set1.canvas.1|d}} px canvas, reference = frame {{num:panorama/stats.json|set1.reference|d}}, inverse warping with bilinear sampling.|100}}
+{{fig:panorama/panorama_set1.jpg|Final Set 1 panorama: {{num:panorama/stats.json|set1.canvas.0|d}} × {{num:panorama/stats.json|set1.canvas.1|d}} px canvas, reference = frame {{num:panorama/stats.json|set1.reference|d}}, inverse warping with bilinear sampling, 50 px blend band.|100}}
 
 ## 3. Experiments
 
