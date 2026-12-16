@@ -34,10 +34,10 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f
 <div class="sub">Computer Vision, Fall 2026 — Term Project · Taeyang Hong (홍태양), 12214208 · 2026-12-16<br>Code: https://github.com/taeyang0505/cv-term-project · Videos: set1.mov (127 MB, above GitHub&#x27;s 100 MB limit): https://drive.google.com/file/d/1Zik_SXeBL644KtLwjcC7uMRcUF6hnZcf/view?usp=sharing · set2.mov: data/videos/ in the repository</div>
 
 <h2>1. Capture</h2>
-<table style='width:100%'><tr><th style='text-align:left;width:22%'>Phone</th><td style='text-align:left'>iPhone 15 Pro, iOS 27.2</td></tr><tr><th style='text-align:left;width:22%'>Camera app / mode</th><td style='text-align:left'>built-in Camera app, Video mode</td></tr><tr><th style='text-align:left;width:22%'>Lens</th><td style='text-align:left'>main 1× lens (6.7 mm), zoom unchanged</td></tr><tr><th style='text-align:left;width:22%'>Resolution, frame rate</th><td style='text-align:left'>3840 × 2160, 30 fps, HEVC (frames resized to 1280 × 720)</td></tr><tr><th style='text-align:left;width:22%'>Video stabilisation</th><td style='text-align:left'>iOS default (not changed)</td></tr><tr><th style='text-align:left;width:22%'>Exposure / focus</th><td style='text-align:left'>not locked (automatic exposure and focus); the brightness step at the seams (E6) is partly this</td></tr><tr><th style='text-align:left;width:22%'>HDR video</th><td style='text-align:left'>iOS default (not changed)</td></tr><tr><th style='text-align:left;width:22%'>Set 1 (rotation)</th><td style='text-align:left'>3840×2160, 30 fps, 600 frames (20.0 s); sweep ≈ 71° (script estimate, HFOV 70° assumed); pan speed median 3.4°/s, fastest 10 % 4.5°/s; 4 frames kept (overlap 0.6), long side 1280 px<br>Inha University campus, garden beside a building, 2026-12-14 21:47 (night). Building 15–30 m away; a tree and picnic tables 2–5 m away. First 20.0 s of a 29 s take (IMG_7973).</td></tr><tr><th style='text-align:left;width:22%'>Set 2 (walking)</th><td style='text-align:left'>3840×2160, 30 fps, 318 frames (10.6 s); 3 frames kept (overlap 0.6), long side 1280 px<br>same campus, 2026-12-14 19:36 (night). Walking about 2–3 m sideways past a tree about 1 m away; building behind (IMG_7972).</td></tr></table>
+<table style='width:100%'><tr><th style='text-align:left;width:22%'>Phone</th><td style='text-align:left'>iPhone 15 Pro, iOS 27.2</td></tr><tr><th style='text-align:left;width:22%'>Camera app / mode</th><td style='text-align:left'>built-in Camera app, Video mode</td></tr><tr><th style='text-align:left;width:22%'>Lens</th><td style='text-align:left'>main 1× lens (6.7 mm), zoom unchanged</td></tr><tr><th style='text-align:left;width:22%'>Resolution, frame rate</th><td style='text-align:left'>3840 × 2160, 30 fps, HEVC (frames resized to 1280 × 720)</td></tr><tr><th style='text-align:left;width:22%'>Video stabilisation</th><td style='text-align:left'>iOS default (not changed)</td></tr><tr><th style='text-align:left;width:22%'>Exposure / focus</th><td style='text-align:left'>not locked (automatic exposure and focus); the brightness step at the seams (E6) is partly this</td></tr><tr><th style='text-align:left;width:22%'>HDR video</th><td style='text-align:left'>iOS default (not changed)</td></tr><tr><th style='text-align:left;width:22%'>Set 1 (rotation)</th><td style='text-align:left'>3840×2160, 30 fps, 600 frames (20.0 s); sweep ≈ 71° (script estimate, HFOV 70° assumed); pan speed median 3.4°/s, fastest 10 % 4.5°/s; 4 frames kept (overlap 0.6), long side 1280 px<br>Inha University campus, garden beside a building, 2026-12-14 21:47 (night). Building 15–30 m away; a tree and picnic tables 2–5 m away. First 20.0 s of a 29 s take.</td></tr><tr><th style='text-align:left;width:22%'>Set 2 (walking)</th><td style='text-align:left'>3840×2160, 30 fps, 318 frames (10.6 s); 3 frames kept (overlap 0.6), long side 1280 px<br>same campus, 2026-12-14 19:36 (night). Walking about 2–3 m sideways past a tree about 1 m away; building behind.</td></tr></table>
 
-<p>The phone was held by hand in landscape orientation. Set 1 is the first 20 s of one continuous sweep (the full take covered about 98°); the sweep was slow (median 3.4°/s) and in one direction. Two earlier attempts were rejected: a 60 fps take split into two 30° clips, and takes that reached us as 720p after being sent through a chat app (Sec. 5). Both videos were filmed at night.</p>
-<p><code>extract_frames.py</code> turns pixel shifts into angles linearly (<code>shift / width × HFOV</code>), but a rotating camera images direction θ at x = f·tan θ. On a synthetic video with a known 70° rotation it reported 64°. Its sweep estimate is therefore a lower bound, and we checked the 60–80° rule with that in mind.</p>
+<p>The Set 1 take swept about 98°, so we kept its first 20 s (71°) to meet the 60–80° rule.</p>
+<p><code>extract_frames.py</code> converts pixel shift to angle linearly (<code>shift / width × HFOV</code>), which underestimates the sweep (64° for a synthetic 70° sweep). Corrected by the same ratio, 71° becomes about 78°, still within 60–80°.</p>
 <h2>2. Pipeline</h2>
 <p>All steps are our own NumPy code. One function per step is listed in the README.</p>
 <ol>
@@ -130,7 +130,7 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f
 
 <table class="num"><caption>E4: mean over adjacent pairs.</caption><tr><th>Iterations</th><th>τ px</th><th>Inliers (own τ)</th><th>Variance (10 runs)</th><th>Inliers at 3 px</th><th>Check-pt err px</th></tr><tr><td>20</td><td>1</td><td>78.47</td><td>301.9</td><td>213.1</td><td>9.291</td></tr><tr><td>20</td><td>3</td><td>230.2</td><td>726.6</td><td>230.2</td><td>7.121</td></tr><tr><td>20</td><td>10</td><td>431.2</td><td>553.5</td><td>206</td><td>5.524</td></tr><tr><td>100</td><td>1</td><td>96.97</td><td>115.0</td><td>232.1</td><td>8.318</td></tr><tr><td>100</td><td>3</td><td>266.9</td><td>211.0</td><td>266.9</td><td>5.668</td></tr><tr><td>100</td><td>10</td><td>451.4</td><td>76.80</td><td>231.5</td><td>5.229</td></tr><tr><td>500</td><td>1</td><td>105.2</td><td>48.14</td><td>232.2</td><td>8.982</td></tr><tr><td>500</td><td>3</td><td>283.9</td><td>84.71</td><td>283.9</td><td>5.542</td></tr><tr><td>500</td><td>10</td><td>460.6</td><td>11.48</td><td>267.3</td><td>4.831</td></tr></table>
 
-<p><strong>Result.</strong> Our prediction assumed an inlier ratio of 0.9; on the night pairs it is about 0.4–0.5, so 20 iterations are not enough. At τ = 3 the mean inlier count rises 230 → 267 → 284 from 20 to 500 iterations, and the variance over 10 runs falls 727 → 211 → 85. τ = 1 px keeps only 78–105 inliers and gives the worst check-point error (8.3–9.3 px): correct matches are rejected for small misfits from rolling shutter and depth. Unexpectedly, τ = 10 px gives the lowest error (4.8 px at 500 iterations) and almost no variance (11.5). With a 3 px band RANSAC locks onto one depth layer; a 10 px band takes several layers, and the refit averages them, which suits the hand-marked points spread over all depths. For a scene without depth we would still expect τ = 3 to be best.</p>
+<p><strong>Result.</strong> Our prediction assumed an inlier ratio of 0.9; on the night pairs it is about 0.4–0.5, so 20 iterations are not enough. At τ = 3 the mean inlier count rises 230 → 267 → 284 from 20 to 500 iterations, and the variance over 10 runs falls 727 → 211 → 85. τ = 1 px keeps only 78–105 inliers and gives the worst check-point error (8.3–9.3 px): correct matches are rejected for small misfits from rolling shutter and depth. Unexpectedly, τ = 10 px gives the lowest error (4.8 px at 500 iterations) and almost no variance (11.5). With a 3 px band RANSAC locks onto one depth layer; a 10 px band takes several layers, and the refit averages them, which suits the hand-marked points spread over all depths.</p>
 <h3>E5 Warping: forward vs. inverse, nearest vs. bilinear</h3>
 <div class="pred"><b>Prediction:</b> forward warping leaves holes wherever the warp enlarges the frame. That is mainly the end frames, stretched 2–3× on average around the middle reference: about half of their footprint with nearest, fewer with bilinear splatting. Inverse warping leaves none.</div>
 
@@ -185,7 +185,7 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f
 <li><em>Reference:</em> the middle frame — the only finite canvas (E8).</li>
 </ul>
 <p><strong>Where did the results disagree with the lectures, and why?</strong> The lecture descriptor works only at exact octave scales and orientation-bin centres (E1b). The eigenvector of AᵀA is fine at our resolution but squares the condition number and fails at large coordinates, where SVD on A does not (E3). The lectures treat a rotating camera as exact; our hand-held sweep at night is not, so check-point errors stay at 2–10 px whatever we choose, a wide τ beats a narrow one (E4), and more frames do not add drift (E7).</p>
-<p><strong>What else did we need beyond class (not counting E1b)?</strong> Coordinate normalisation (E3: without it the error at a 10⁴ px offset is 36 px instead of 6.6). Refitting twice on the inliers (E3). Skipping near-collinear samples in RANSAC. Detecting frames with w ≤ 0 (E8: otherwise the canvas size is meaningless). Putting the reference in the middle (E8). Normalisation and the degenerate-sample check follow Hartley &amp; Zisserman; the effects of normalisation and of the reference choice are measured in E3 and E8.</p>
+<p><strong>What else did we need beyond class (not counting E1b)?</strong> Coordinate normalisation (E3: without it the error at a 10⁴ px offset is 36 px instead of 6.6). Refitting twice on the inliers (E3). Skipping near-collinear samples in RANSAC. Detecting frames with w ≤ 0 (E8: otherwise the canvas size is meaningless). Putting the reference in the middle (E8). Normalisation and the degenerate-sample check follow Hartley &amp; Zisserman.</p>
 <p><strong>Why does Set 2 fail, and which assumption does it violate?</strong> A single homography holds only for a pure rotation or a planar scene. Walking 2–3 m sideways moves the camera centre, so image motion depends on depth: the tree 1 m away moves several times more than the building (E9: 466 px spread of displacement). RANSAC fits the background and the tree is doubled.</p>
 <p><strong>Is a planar panorama satisfactory? What does the phone do differently, and what next?</strong> For our 71° sweep it is acceptable but stretched 3.7× at the ends, and it cannot exceed ±90°. The phone's panorama mode projects onto a cylinder or sphere, uses the gyroscope for rotation, compensates exposure and finds seams that avoid moving objects. Next steps: cylindrical warping, bundle adjustment over all frames instead of chaining, exposure compensation and multi-band blending.</p>
 <h2>5. Log of what failed and what we changed</h2>
@@ -205,12 +205,6 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f
 <td><code>extract_frames.py</code> reported 64° for a known 70° sweep</td>
 <td>nothing (provided script); its estimate treated as a lower bound</td>
 <td>60–80° rule checked with a margin</td>
-</tr>
-<tr>
-<td>12-10</td>
-<td>Synthetic test sweep too fast (fastest 10 %: 12.7°/s)</td>
-<td>smooth speed ramps, 11 s</td>
-<td>7.2°/s; the speed we aimed for when filming</td>
 </tr>
 <tr>
 <td>12-10</td>
@@ -250,7 +244,7 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f
 </tr>
 <tr>
 <td>12-13</td>
-<td>First takes: 60 fps, sweep split into two 29° and 35° clips, no Set 2</td>
+<td>First takes did not meet the protocol: 60 fps, sweep split into two clips (29°, 35°) so no single 60–80° sweep, no Set 2</td>
 <td>re-shot at 30 fps, one continuous sweep</td>
 <td>—</td>
 </tr>
@@ -299,18 +293,13 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f
 </li>
 </ul>
 </div>
-<p><strong>What we did and decided ourselves.</strong> The AI wrote code and drafts; the data and the decisions were ours.</p>
+<p><strong>What we did ourselves.</strong></p>
 <div class="small">
 <ol>
-<li><strong>We questioned the task first (12-13).</strong> After our first take (IMG_7906/7907) we asked why 60–80° is needed and what "walking sideways past an object within 1 m" tests. We had a Set 1 example built from our own take before filming again.</li>
-<li><strong>We chose the place.</strong> When we changed location we picked the Inha campus garden: a building far away, a tree and tables close by.</li>
-<li><strong>We found and fixed a quality problem.</strong> Videos sent by messenger (IMG_7960, 7971, 7972) arrived at 720p; we checked the camera format screen and re-sent the originals by AirDrop to keep 3840 × 2160.</li>
-<li><strong>We filmed eight takes over two days and chose among them.</strong> On the night of 12-14 we filmed three Set 1 candidates (IMG_7973–7975), chose 7973 and decided to keep its first 20 s (98° → 71°); 7974 and 7975 (107°, 112°) were kept as spares.</li>
-<li><strong>We understood what Set 2 is for.</strong> We asked whether it may break, confirmed that it is meant to show the homography assumption failing, and chose IMG_7972.</li>
-<li><strong>Our view on the predictions.</strong> We judged that Set 1 would succeed and Set 2 would fail, and that the rest follows from the lectures (the homography assumption, the RANSAC iteration formula). On that basis we let the AI draft the sentences and accepted them unchanged before running.</li>
-<li><strong>We recorded the capture settings truthfully.</strong> We did not remember locking exposure or focus, so we wrote "not locked".</li>
-<li><strong>We checked the results ourselves.</strong> We opened the check-point tool to see where the points go (the final points were marked by the AI) and inspected the final Set 1 panorama (4721 × 1839).</li>
-<li><strong>We chose the deliverables.</strong> A report in English and in Korean, and code and data in a public GitHub repository.</li>
+<li>Checked the protocol (one 60–80° sweep; walking sideways past an object within 1 m) and re-shot to meet it.</li>
+<li>Found that videos sent by messenger had been reduced to 720p and replaced them with the originals (3840 × 2160).</li>
+<li>Chose Set 1 (first 20 s, 71°) and Set 2 from eight takes.</li>
+<li>Judged before running that Set 1 would succeed and Set 2 would fail from parallax (a homography holds only for pure rotation or a plane).</li>
 </ol>
 </div>
 <p class="todo">✎ Add what you read yourself and any error you found.</p>

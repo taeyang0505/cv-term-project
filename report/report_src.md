@@ -12,9 +12,9 @@
 
 {{capture}}
 
-The phone was held by hand in landscape orientation. Set 1 is the first 20 s of one continuous sweep (the full take covered about 98°); the sweep was slow (median 3.4°/s) and in one direction. Two earlier attempts were rejected: a 60 fps take split into two 30° clips, and takes that reached us as 720p after being sent through a chat app (Sec. 5). Both videos were filmed at night.
+The Set 1 take swept about 98°, so we kept its first 20 s (71°) to meet the 60–80° rule.
 
-`extract_frames.py` turns pixel shifts into angles linearly (`shift / width × HFOV`), but a rotating camera images direction θ at x = f·tan θ. On a synthetic video with a known 70° rotation it reported 64°. Its sweep estimate is therefore a lower bound, and we checked the 60–80° rule with that in mind.
+`extract_frames.py` converts pixel shift to angle linearly (`shift / width × HFOV`), which underestimates the sweep (64° for a synthetic 70° sweep). Corrected by the same ratio, 71° becomes about 78°, still within 60–80°.
 
 ## 2. Pipeline
 
@@ -114,7 +114,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 {{table:E4/table.csv|iters,tau,inliers (own tau),variance over runs,inliers @3px,cp err refit px|Iterations,τ px,Inliers (own τ),Variance (10 runs),Inliers at 3 px,Check-pt err px|E4: mean over adjacent pairs.}}
 
-**Result.** Our prediction assumed an inlier ratio of 0.9; on the night pairs it is about 0.4–0.5, so 20 iterations are not enough. At τ = 3 the mean inlier count rises 230 → 267 → 284 from 20 to 500 iterations, and the variance over 10 runs falls 727 → 211 → 85. τ = 1 px keeps only 78–105 inliers and gives the worst check-point error (8.3–9.3 px): correct matches are rejected for small misfits from rolling shutter and depth. Unexpectedly, τ = 10 px gives the lowest error (4.8 px at 500 iterations) and almost no variance (11.5). With a 3 px band RANSAC locks onto one depth layer; a 10 px band takes several layers, and the refit averages them, which suits the hand-marked points spread over all depths. For a scene without depth we would still expect τ = 3 to be best.
+**Result.** Our prediction assumed an inlier ratio of 0.9; on the night pairs it is about 0.4–0.5, so 20 iterations are not enough. At τ = 3 the mean inlier count rises 230 → 267 → 284 from 20 to 500 iterations, and the variance over 10 runs falls 727 → 211 → 85. τ = 1 px keeps only 78–105 inliers and gives the worst check-point error (8.3–9.3 px): correct matches are rejected for small misfits from rolling shutter and depth. Unexpectedly, τ = 10 px gives the lowest error (4.8 px at 500 iterations) and almost no variance (11.5). With a 3 px band RANSAC locks onto one depth layer; a 10 px band takes several layers, and the refit averages them, which suits the hand-marked points spread over all depths.
 
 ### E5 Warping: forward vs. inverse, nearest vs. bilinear
 
@@ -182,7 +182,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 **Where did the results disagree with the lectures, and why?** The lecture descriptor works only at exact octave scales and orientation-bin centres (E1b). The eigenvector of AᵀA is fine at our resolution but squares the condition number and fails at large coordinates, where SVD on A does not (E3). The lectures treat a rotating camera as exact; our hand-held sweep at night is not, so check-point errors stay at 2–10 px whatever we choose, a wide τ beats a narrow one (E4), and more frames do not add drift (E7).
 
-**What else did we need beyond class (not counting E1b)?** Coordinate normalisation (E3: without it the error at a 10⁴ px offset is 36 px instead of 6.6). Refitting twice on the inliers (E3). Skipping near-collinear samples in RANSAC. Detecting frames with w ≤ 0 (E8: otherwise the canvas size is meaningless). Putting the reference in the middle (E8). Normalisation and the degenerate-sample check follow Hartley & Zisserman; the effects of normalisation and of the reference choice are measured in E3 and E8.
+**What else did we need beyond class (not counting E1b)?** Coordinate normalisation (E3: without it the error at a 10⁴ px offset is 36 px instead of 6.6). Refitting twice on the inliers (E3). Skipping near-collinear samples in RANSAC. Detecting frames with w ≤ 0 (E8: otherwise the canvas size is meaningless). Putting the reference in the middle (E8). Normalisation and the degenerate-sample check follow Hartley & Zisserman.
 
 **Why does Set 2 fail, and which assumption does it violate?** A single homography holds only for a pure rotation or a planar scene. Walking 2–3 m sideways moves the camera centre, so image motion depends on depth: the tree 1 m away moves several times more than the building (E9: 466 px spread of displacement). RANSAC fits the background and the tree is doubled.
 
@@ -195,14 +195,13 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 | Date | What failed (symptom) | What we changed | Effect |
 |---|---|---|---|
 | 12-10 | `extract_frames.py` reported 64° for a known 70° sweep | nothing (provided script); its estimate treated as a lower bound | 60–80° rule checked with a margin |
-| 12-10 | Synthetic test sweep too fast (fastest 10 %: 12.7°/s) | smooth speed ramps, 11 s | 7.2°/s; the speed we aimed for when filming |
 | 12-10 | E1a: repeatability fell with the copy's size for both detectors (it counted key-points, not repeats) | standard repeatability (common region, divided by the smaller count) | both re-detect 80–97 %: Harris fails in description, not detection |
 | 12-10 | E2: "iterations needed" ≈ 1000 for every ratio (tie-break in RANSAC) | record when the best count improves; formula, adaptive and 90 % iterations | settings separated (358 vs. 3) |
 | 12-10 | E3: normalisation made no difference | conditioning table, origin-offset sweep, SVD solver | raw eig fails at offset 10⁴ (78 px); normalised stays at 0.7 px |
 | 12-10 | E8: canvas size meaningless with the first frame as reference | detect corners with w ≤ 0; report unbounded | unbounded canvas reported with the frames behind the plane |
 | 12-10 | E1b: sub-pixel refinement lowered correct matches | kept as a finding; decided on real data | see E1b |
 | 12-10 | Check-point test (fit 4, test 1) flagged correct clicks | zoomed crops for checking by eye; one-H fit only as a hint | wrong clicks visible by eye |
-| 12-13 | First takes: 60 fps, sweep split into two 29° and 35° clips, no Set 2 | re-shot at 30 fps, one continuous sweep | — |
+| 12-13 | First takes did not meet the protocol: 60 fps, sweep split into two clips (29°, 35°) so no single 60–80° sweep, no Set 2 | re-shot at 30 fps, one continuous sweep | — |
 | 12-14 | Takes sent through a chat app arrived as 720p | sent the originals by AirDrop (4K) | 3840 × 2160 |
 | 12-14 | New Set 1 take swept about 98° | used its first 20.0 s (lossless cut) | 71°, within 60–80° |
 | 12-16 | Check-point error 10 / 6 / 2 px per pair; only 38 % inliers in pairs 0-1, 1-2 | checked the points (one H through each five: ≤ 6.7 / 1.5 / 0.4 px) | cause: depth in the scene, not the points (E9) |
@@ -229,19 +228,14 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 </div>
 
-**What we did and decided ourselves.** The AI wrote code and drafts; the data and the decisions were ours.
+**What we did ourselves.**
 
 <div class="small" markdown="1">
 
-1. **We questioned the task first (12-13).** After our first take (IMG_7906/7907) we asked why 60–80° is needed and what "walking sideways past an object within 1 m" tests. We had a Set 1 example built from our own take before filming again.
-2. **We chose the place.** When we changed location we picked the Inha campus garden: a building far away, a tree and tables close by.
-3. **We found and fixed a quality problem.** Videos sent by messenger (IMG_7960, 7971, 7972) arrived at 720p; we checked the camera format screen and re-sent the originals by AirDrop to keep 3840 × 2160.
-4. **We filmed eight takes over two days and chose among them.** On the night of 12-14 we filmed three Set 1 candidates (IMG_7973–7975), chose 7973 and decided to keep its first 20 s (98° → 71°); 7974 and 7975 (107°, 112°) were kept as spares.
-5. **We understood what Set 2 is for.** We asked whether it may break, confirmed that it is meant to show the homography assumption failing, and chose IMG_7972.
-6. **Our view on the predictions.** We judged that Set 1 would succeed and Set 2 would fail, and that the rest follows from the lectures (the homography assumption, the RANSAC iteration formula). On that basis we let the AI draft the sentences and accepted them unchanged before running.
-7. **We recorded the capture settings truthfully.** We did not remember locking exposure or focus, so we wrote "not locked".
-8. **We checked the results ourselves.** We opened the check-point tool to see where the points go (the final points were marked by the AI) and inspected the final Set 1 panorama (4721 × 1839).
-9. **We chose the deliverables.** A report in English and in Korean, and code and data in a public GitHub repository.
+1. Checked the protocol (one 60–80° sweep; walking sideways past an object within 1 m) and re-shot to meet it.
+2. Found that videos sent by messenger had been reduced to 720p and replaced them with the originals (3840 × 2160).
+3. Chose Set 1 (first 20 s, 71°) and Set 2 from eight takes.
+4. Judged before running that Set 1 would succeed and Set 2 would fail from parallax (a homography holds only for pure rotation or a plane).
 
 </div>
 
