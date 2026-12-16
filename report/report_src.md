@@ -42,11 +42,11 @@ All steps are our own NumPy code. One function per step is listed in the README.
 
 ## 3. Experiments
 
-Every experiment is reproduced by `python run.py --eN`; all tables below are read from `results/EN/`.
+Every number in the tables below is copied from the output of `python run.py --eN`, saved in `results/EN/`.
 
 ### E1a Detector: Harris (fixed scale) vs. SIFT, same descriptor
 
-<div class="pred"><b>Prediction (2026-12-10):</b> both work on adjacent frames (no scale change between them). On the 1.5×/2×/3× copies Harris collapses, because its fixed 16 × 16 window covers a different part of the scene after downscaling; SIFT degrades gradually, because the scale it selects follows the content.</div>
+<div class="pred"><b>Prediction:</b> On adjacent frames the size barely changes, so we expect both Harris and SIFT to match well. On the copies shrunk by 1.5×, 2× and 3× we expect Harris to get much worse: it always uses the same 16 × 16 window, which covers a different part of the scene once the image is shrunk. SIFT finds a size for every point, so we expect it to get worse only slowly.</div>
 
 **Setup.**
 
@@ -64,7 +64,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E1b Improving our SIFT
 
-<div class="pred"><b>Prediction (2026-12-10):</b> the lecture descriptor works at 2× (exactly one octave) but fails at 1.5× and 3×, because its 16 × 16 window is in octave pixels, not in units of the key-point scale. 15° rotations match worse than 30°/90° (15° is 1.5 orientation bins). Largest expected gains: a scale-proportional window, a better orientation estimate, image doubling.</div>
+<div class="pred"><b>Prediction:</b> We expect the descriptor built as in the lecture to work at 2× (exactly half size) but to lose many matches at 1.5× and 3×, because its 16 × 16 window does not follow the key-point size. We expect 15° rotations to match worse than 30° and 90°, because 15° is 1.5 orientation bins (10° each), so the orientation falls between two bins. We expect the biggest gains from a window that follows the key-point size, a more accurate orientation, and doubling the image.</div>
 
 **Setup.**
 
@@ -80,7 +80,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E2 Ratio test
 
-<div class="pred"><b>Prediction:</b> without the ratio test, many matches but an inlier ratio w of only about 0.3–0.5, so RANSAC needs hundreds of iterations (N = log 0.01 / log(1 − w⁴): 566 at w = 0.3, 4 at w = 0.9). 0.6 gives the fewest and cleanest matches. The final homography is about equally good for every setting once RANSAC has found it.</div>
+<div class="pred"><b>Prediction:</b> Without the ratio test we expect many matches but only 0.3–0.5 of them correct (w), so RANSAC would need hundreds of draws (N = log 0.01 / log(1 − w⁴): 566 at w = 0.3, 4 at w = 0.9). We expect 0.6 to give the fewest matches but also the fewest wrong ones. Once RANSAC finds the right H, we expect the final homography to be about the same for every setting.</div>
 
 {{fig:E2/fig_e2.png|E2: matches, inlier ratio and iterations needed per ratio setting.|88}}
 
@@ -90,7 +90,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E3 Homography: 4-point model vs. refit, with / without normalisation
 
-<div class="pred"><b>Prediction:</b> refitting on all inliers lowers the check-point error (four points fit their own noise exactly). Without normalisation the columns of A span about 1 to 10⁶, cond(AᵀA) ≈ 10¹²; in double precision we expect only a small effect at 1280 × 720, and a large one for larger coordinates.</div>
+<div class="pred"><b>Prediction:</b> We expect refitting on all inliers to lower the check-point error, because an H from four points also fits those points' own errors exactly. Without normalisation we expect the columns of A to range from about 1 to 10⁶, so cond(AᵀA) ≈ 10¹². In double precision we expect only a small effect at 1280 × 720, and a larger one for larger coordinates.</div>
 
 {{fig:E3/fig_e3.png|E3: check-point error of the four variants (10 RANSAC seeds), conditioning of A, and an origin-offset sweep.|90}}
 
@@ -108,7 +108,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E4 RANSAC: iterations × threshold
 
-<div class="pred"><b>Prediction:</b> with w ≈ 0.9 even 20 iterations find a clean sample, so the mean inlier count hardly changes and only the spread over runs shrinks. τ = 1 px rejects correct matches (noise, distortion, rolling shutter). τ = 10 px admits wrong ones and gives a less precise H. τ = 3 px is best.</div>
+<div class="pred"><b>Prediction:</b> With about 90 % correct matches, even 20 draws find four correct ones, so we expect the mean inlier count to stay about the same and only the run-to-run spread to shrink. We expect τ = 1 px to throw away correct matches (noise, lens distortion, rolling shutter) and τ = 10 px to accept wrong ones and give a less accurate H. We expect τ = 3 px to be best.</div>
 
 {{fig:E4/fig_e4.png|E4: inliers and their variance over 10 runs; check-point error of the refitted model.|88}}
 
@@ -118,7 +118,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E5 Warping: forward vs. inverse, nearest vs. bilinear
 
-<div class="pred"><b>Prediction:</b> forward warping leaves holes wherever the warp enlarges the frame. That is mainly the end frames, stretched 2–3× on average around the middle reference: about half of their footprint with nearest, fewer with bilinear splatting. Inverse warping leaves none.</div>
+<div class="pred"><b>Prediction:</b> We expect forward warping to leave holes wherever a frame is stretched. With the middle frame as reference the end frames are stretched 2–3×, so we expect holes mainly there: about half of their area with nearest, fewer with bilinear splatting. We expect inverse warping to leave no holes.</div>
 
 {{fig:E5/fig_e5.png|E5: holes per method and local stretch of each frame.|88}}
 
@@ -128,7 +128,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E6 Blending: band width
 
-<div class="pred"><b>Prediction:</b> a hard seam (0 px) shows a brightness step (vignetting, small exposure drift). Wider bands hide it but ghost where alignment is imperfect or something moved. The whole overlap is smoothest but ghosts most; about 50 px is the best compromise.</div>
+<div class="pred"><b>Prediction:</b> We expect a hard cut (0 px) to show a brightness step at the seam (vignetting, small exposure changes). We expect wider bands to hide it but to show double images (ghosts) where the alignment is slightly off or something moved. We expect blending the whole overlap to be smoothest but to ghost most, and about 50 px to be the best balance.</div>
 
 {{fig:E6/fig_e6.png|E6: the same seam blended with each band width, with seam visibility and ghosting.|96}}
 
@@ -138,7 +138,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E7 Frame interval
 
-<div class="pred"><b>Prediction:</b> every 5 frames gives the most links, and its small per-pair errors compound, so the accumulated error at the last frame is largest. Every 60 frames still overlaps by about 75 % at 7°/s, so it has the fewest links and the smallest accumulated error.</div>
+<div class="pred"><b>Prediction:</b> We expect every 5 frames to give the most links, so small errors add up and the last frame has the largest error. Even every 60 frames, neighbouring frames overlap by about 75 % at about 7° per second, so we expect it to have the fewest links and the smallest added-up error.</div>
 
 {{fig:E7/fig_e7.png|E7: inliers per pair and accumulated error at the last frame against the interval.|80}}
 
@@ -148,7 +148,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E8 Reference frame: first vs. middle
 
-<div class="pred"><b>Prediction:</b> with the first frame as reference, the far edge of the last frame is about 70° + 33° ≈ 103° away, beyond 90°, so it cannot be projected onto the reference plane: the canvas is unbounded. With the middle frame the largest angle is about 68°, so the canvas is finite, with the end frames stretched 2–3×.</div>
+<div class="pred"><b>Prediction:</b> With the first frame as reference, the far edge of the last frame is about 103° (70° + 33°) away, past 90°, so we expect it cannot be drawn on the reference plane and the canvas grows without limit. With the middle frame as reference the farthest edge is about 68°, so we expect a normal-sized canvas with only the end frames stretched 2–3×.</div>
 
 {{fig:E8/fig_e8.png|E8: panoramas with the first and the middle frame as reference.|80}}
 
@@ -158,7 +158,7 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 ### E9 Parallax (Set 2)
 
-<div class="pred"><b>Prediction:</b> a homography holds for a rotation about the camera centre or for a plane; walking sideways past an object at 1 m is neither. RANSAC locks onto the background; the near object becomes outliers, appears twice or is torn at the seam. Its disparity is about baseline × f / depth, e.g. 0.3 m × 1000 px / 1 m ≈ 300 px.</div>
+<div class="pred"><b>Prediction:</b> A homography holds only when the camera turns in place or the scene is flat; walking sideways past an object 1 m away is neither. So we expect RANSAC to fit H to the far background, and the near object to become outliers, appearing twice or torn at the seam. We expect the offset to be about (distance walked × focal length ÷ distance to the object), e.g. 0.3 m × 1000 px ÷ 1 m ≈ 300 px.</div>
 
 {{figs:E9/fig_e9.png,E9/panorama_set2.jpg|E9: left: horizontal displacement and residuals of the matches under the dominant homography; right: the Set 2 panorama.|62,36}}
 
