@@ -1,0 +1,11 @@
+2026-12-16 06:24:42  panorama  20.7s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:24:53  e1a  11.1s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:26:03  e1b  70.0s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:32:33  e2  390.3s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:33:07  e3  34.2s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:33:18  e4  11.1s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:33:28  e5  9.8s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:33:43  e6  14.8s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:35:49  e7  125.9s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:36:03  e8  13.7s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data
+2026-12-16 06:36:09  e9  6.6s  data=/Users/hongtaeyang/Desktop/공부/수업 자료/2026 2학기/cv-term-project/data

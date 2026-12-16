@@ -1,0 +1,45 @@
+{
+  "video": "/Users/hongtaeyang/Desktop/\u1100\u1169\u11bc\u1107\u116e/\u1109\u116e\u110b\u1165\u11b8 \u110c\u1161\u1105\u116d/2026 2\u1112\u1161\u11a8\u1100\u1175/cv-term-project/data/videos/set2.mov",
+  "set": 2,
+  "fps": 30.0,
+  "frames": 318,
+  "resolution": [
+    3840,
+    2160
+  ],
+  "hfov_deg_assumed": 70.0,
+  "sweep_deg_estimate": null,
+  "pan_speed_deg_per_s": null,
+  "sharpness_median": 991.0,
+  "sharp_frames": 316,
+  "selection": {
+    "mode": "overlap 0.6",
+    "chosen_src_frames": [
+      6,
+      215,
+      317
+    ]
+  },
+  "long_side": 1280,
+  "saved": [
+    {
+      "file": "frame_000.jpg",
+      "src_frame": 6,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_001.jpg",
+      "src_frame": 215,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_002.jpg",
+      "src_frame": 317,
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,161 @@
+{
+  "rows": [
+    {
+      "test": "adjacent 0-1",
+      "detector": "Harris",
+      "kp_a": 1805,
+      "kp_b": 1825,
+      "repeatability": 0.25311720698254364,
+      "matches": 198,
+      "correct": 86,
+      "precision": 0.43434343434343436,
+      "H_ref_checkpoint_err_px": 12.270314510283209
+    },
+    {
+      "test": "adjacent 0-1",
+      "detector": "SIFT",
+      "kp_a": 1686,
+      "kp_b": 2249,
+      "repeatability": 0.13748531139835488,
+      "matches": 291,
+      "correct": 66,
+      "precision": 0.2268041237113402,
+      "H_ref_checkpoint_err_px": 12.270314510283209
+    },
+    {
+      "test": "adjacent 1-2",
+      "detector": "Harris",
+      "kp_a": 1825,
+      "kp_b": 2091,
+      "repeatability": 0.2126126126126126,
+      "matches": 152,
+      "correct": 41,
+      "precision": 0.26973684210526316,
+      "H_ref_checkpoint_err_px": 8.108822369483631
+    },
+    {
+      "test": "adjacent 1-2",
+      "detector": "SIFT",
+      "kp_a": 2249,
+      "kp_b": 2021,
+      "repeatability": 0.18983957219251338,
+      "matches": 339,
+      "correct": 103,
+      "precision": 0.30383480825958703,
+      "H_ref_checkpoint_err_px": 8.108822369483631
+    },
+    {
+      "test": "adjacent 2-3",
+      "detector": "Harris",
+      "kp_a": 2091,
+      "kp_b": 2136,
+      "repeatability": 0.5025597269624573,
+      "matches": 779,
+      "correct": 461,
+      "precision": 0.5917843388960206,
+      "H_ref_checkpoint_err_px": 7.296909249048483
+    },
+    {
+      "test": "adjacent 2-3",
+      "detector": "SIFT",
+      "kp_a": 2021,
+      "kp_b": 2022,
+      "repeatability": 0.31961077844311375,
+      "matches": 875,
+      "correct": 446,
+      "precision": 0.5097142857142857,
+      "H_ref_checkpoint_err_px": 7.296909249048483
+    },
+    {
+      "test": "downscaled 1.5x",
+      "detector": "Harris",
+      "kp_a": 2091,
+      "kp_b": 1082,
+      "repeatability": 0.8526946107784431,
+      "matches": 91,
+      "correct": 70,
+      "precision": 0.7692307692307693,
+      "H_ref_checkpoint_err_px": null
+    },
+    {
+      "test": "downscaled 1.5x",
+      "detector": "SIFT",
+      "kp_a": 2021,
+      "kp_b": 1001,
+      "repeatability": 0.792814371257485,
+      "matches": 803,
+      "correct": 774,
+      "precision": 0.9638854296388543,
+      "H_ref_checkpoint_err_px": null
+    },
+    {
+      "test": "downscaled 2.0x",
+      "detector": "Harris",
+      "kp_a": 2091,
+      "kp_b": 642,
+      "repeatability": 0.8178217821782178,
+      "matches": 66,
+      "correct": 19,
+      "precision": 0.2878787878787879,
+      "H_ref_checkpoint_err_px": null
+    },
+    {
+      "test": "downscaled 2.0x",
+      "detector": "SIFT",
+      "kp_a": 2021,
+      "kp_b": 608,
+      "repeatability": 0.8435643564356435,
+      "matches": 526,
+      "correct": 494,
+      "precision": 0.9391634980988594,
+      "H_ref_checkpoint_err_px": null
+    },
+    {
+      "test": "downscaled 3.0x",
+      "detector": "Harris",
+      "kp_a": 2091,
+      "kp_b": 330,
+      "repeatability": 0.7440944881889764,
+      "matches": 62,
+      "correct": 5,
+      "precision": 0.08064516129032258,
+      "H_ref_checkpoint_err_px": null
+    },
+    {
+      "test": "downscaled 3.0x",
+      "detector": "SIFT",
+      "kp_a": 2021,
+      "kp_b": 301,
+      "repeatability": 0.7834645669291339,
+      "matches": 286,
+      "correct": 234,
+      "precision": 0.8181818181818182,
+      "H_ref_checkpoint_err_px": null
+    }
+  ],
+  "tolerance_px": 2.0,
+  "ratio": 0.75,
+  "middle_frame": 2,
+  "descriptor": {
+    "n_scales": 3,
+    "sigma0": 1.6,
+    "sigma_n": 0.5,
+    "n_octaves": 0,
+    "contrast_thr": 0.01,
+    "border": 5,
+    "max_kp": 0,
+    "double_image": false,
+    "subpixel": true,
+    "edge_ratio": 10.0,
+    "ori_gauss": true,
+    "ori_smooth": true,
+    "ori_interp": true,
+    "multi_ori": true,
+    "desc_scale": true,
+    "desc_bilinear": true,
+    "desc_gauss": true,
+    "desc_trilinear": true,
+    "desc_clip": 0.2,
+    "rootsift": false
+  }
+}

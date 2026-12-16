@@ -1,0 +1,200 @@
+{
+  "per_frame": [
+    {
+      "frame": 0,
+      "method": "forward nearest",
+      "footprint_px": 1721885,
+      "holes": 854534,
+      "holes_pct": 49.62782067327377,
+      "stretch_centre": 1.490377844655942,
+      "stretch_max_corner": 5.033702446018617,
+      "time_s": 0.1945607919478789
+    },
+    {
+      "frame": 0,
+      "method": "forward bilinear",
+      "footprint_px": 1721885,
+      "holes": 126889,
+      "holes_pct": 7.369191322300851,
+      "stretch_centre": 1.490377844655942,
+      "stretch_max_corner": 5.033702446018617,
+      "time_s": 0.29295766702853143
+    },
+    {
+      "frame": 0,
+      "method": "inverse nearest",
+      "footprint_px": 1721885,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 1.490377844655942,
+      "stretch_max_corner": 5.033702446018617,
+      "time_s": 0.09641191700939089
+    },
+    {
+      "frame": 0,
+      "method": "inverse bilinear",
+      "footprint_px": 1721885,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 1.490377844655942,
+      "stretch_max_corner": 5.033702446018617,
+      "time_s": 0.3913867500377819
+    },
+    {
+      "frame": 1,
+      "method": "forward nearest",
+      "footprint_px": 921600,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 1.0,
+      "stretch_max_corner": 1.0,
+      "time_s": 0.13914174993988127
+    },
+    {
+      "frame": 1,
+      "method": "forward bilinear",
+      "footprint_px": 921600,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 1.0,
+      "stretch_max_corner": 1.0,
+      "time_s": 0.17937091598287225
+    },
+    {
+      "frame": 1,
+      "method": "inverse nearest",
+      "footprint_px": 921600,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 1.0,
+      "stretch_max_corner": 1.0,
+      "time_s": 0.03363291604910046
+    },
+    {
+      "frame": 1,
+      "method": "inverse bilinear",
+      "footprint_px": 921600,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 1.0,
+      "stretch_max_corner": 1.0,
+      "time_s": 0.15473183407448232
+    },
+    {
+      "frame": 2,
+      "method": "forward nearest",
+      "footprint_px": 1489443,
+      "holes": 635341,
+      "holes_pct": 42.656281576401376,
+      "stretch_centre": 1.341584104894619,
+      "stretch_max_corner": 3.9587028123615746,
+      "time_s": 0.18959058297332376
+    },
+    {
+      "frame": 2,
+      "method": "forward bilinear",
+      "footprint_px": 1489443,
+      "holes": 42300,
+      "holes_pct": 2.8399878343783547,
+      "stretch_centre": 1.341584104894619,
+      "stretch_max_corner": 3.9587028123615746,
+      "time_s": 0.296317582949996
+    },
+    {
+      "frame": 2,
+      "method": "inverse nearest",
+      "footprint_px": 1489443,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 1.341584104894619,
+      "stretch_max_corner": 3.9587028123615746,
+      "time_s": 0.1250978329917416
+    },
+    {
+      "frame": 2,
+      "method": "inverse bilinear",
+      "footprint_px": 1489443,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 1.341584104894619,
+      "stretch_max_corner": 3.9587028123615746,
+      "time_s": 0.3803492090664804
+    },
+    {
+      "frame": 3,
+      "method": "forward nearest",
+      "footprint_px": 3357931,
+      "holes": 2485089,
+      "holes_pct": 74.00655344019874,
+      "stretch_centre": 2.0483606051999845,
+      "stretch_max_corner": 16.810644658009767,
+      "time_s": 0.3277206670027226
+    },
+    {
+      "frame": 3,
+      "method": "forward bilinear",
+      "footprint_px": 3357931,
+      "holes": 1302887,
+      "holes_pct": 38.800291012531225,
+      "stretch_centre": 2.0483606051999845,
+      "stretch_max_corner": 16.810644658009767,
+      "time_s": 0.49046849994920194
+    },
+    {
+      "frame": 3,
+      "method": "inverse nearest",
+      "footprint_px": 3357931,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 2.0483606051999845,
+      "stretch_max_corner": 16.810644658009767,
+      "time_s": 0.2142660409444943
+    },
+    {
+      "frame": 3,
+      "method": "inverse bilinear",
+      "footprint_px": 3357931,
+      "holes": 0,
+      "holes_pct": 0.0,
+      "stretch_centre": 2.0483606051999845,
+      "stretch_max_corner": 16.810644658009767,
+      "time_s": 0.8240106669254601
+    }
+  ],
+  "summary": [
+    {
+      "method": "forward nearest",
+      "holes (all frames)": 3974964,
+      "holes % of footprint": 53.06419464042775,
+      "holes in most stretched frame (3)": 2485089,
+      "time s (all frames)": 0.8510137918638065
+    },
+    {
+      "method": "forward bilinear",
+      "holes (all frames)": 1472076,
+      "holes % of footprint": 19.651631408360508,
+      "holes in most stretched frame (3)": 1302887,
+      "time s (all frames)": 1.2591146659106016
+    },
+    {
+      "method": "inverse nearest",
+      "holes (all frames)": 0,
+      "holes % of footprint": 0.0,
+      "holes in most stretched frame (3)": 0,
+      "time s (all frames)": 0.46940870699472725
+    },
+    {
+      "method": "inverse bilinear",
+      "holes (all frames)": 0,
+      "holes % of footprint": 0.0,
+      "holes in most stretched frame (3)": 0,
+      "time s (all frames)": 1.7504784601042047
+    }
+  ],
+  "reference": 1,
+  "most_stretched_frame": 3,
+  "canvas": [
+    4721,
+    1839
+  ]
+}

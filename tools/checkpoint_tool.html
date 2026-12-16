@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Check-point tool</title>
+<style>
+  :root { --bg:#f6f6f4; --ink:#222; --muted:#666; --line:#d6d6d0; --accent:#2f6db5; --warn:#c0392b; --ok:#2e8b57; }
+  * { box-sizing: border-box; }
+  html { overflow-y: scroll; }
+  body { margin:0; font: 14px/1.45 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:10px 16px; border-bottom:1px solid var(--line); background:#fff; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tab { border:1px solid var(--line); background:#fff; padding:4px 10px; border-radius:14px; cursor:pointer; font-size:13px; }
+  .tab.active { border-color:var(--accent); color:#fff; background:var(--accent); }
+  .tab.done::after { content:" ✓"; }
+  button { font:inherit; padding:5px 12px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .help { padding:8px 16px; color:var(--muted); font-size:13px; background:#fff; border-bottom:1px solid var(--line); }
+  .help b { color:var(--ink); }
+  .status { padding:8px 16px; font-weight:600; }
+  .status.warn { color:var(--warn); }
+  .status.ok { color:var(--ok); }
+  .views { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 16px; }
+  .view { background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .view .cap { font-size:12px; color:var(--muted); padding:4px 8px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; }
+  .view.expect { border-color:var(--accent); box-shadow:0 0 0 2px rgba(47,109,181,.25); }
+  canvas { display:block; width:100%; height:58vh; cursor:crosshair; background:#222; }
+  table { border-collapse:collapse; margin:10px 16px 30px; font-size:13px; background:#fff; }
+  th, td { border:1px solid var(--line); padding:3px 9px; text-align:right; }
+  th { background:#f0f0ec; }
+  td.bad { color:var(--warn); font-weight:600; }
+  canvas.loupe { width:84px; height:84px; cursor:default; background:#222; display:inline-block; vertical-align:middle; }
+  .tab.warn { border-color:var(--warn); }
+  .tab.warn::after { content:" ⚠"; }
+  .row { display:flex; gap:8px; align-items:center; padding:6px 16px; flex-wrap:wrap; }
+  .small { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Check points</h1>
+  <div class="tabs" id="tabs"></div>
+  <span style="flex:1"></span>
+  <button id="fit">화면 맞춤 (F)</button>
+  <button id="undo">마지막 점 취소 (Z)</button>
+  <button id="save" class="primary">저장</button>
+</header>
+<div class="help">
+  <b>순서:</b> ① 왼쪽 그림에서 점 클릭 → ② 오른쪽 그림에서 <b>같은 실제 지점</b> 클릭. 쌍마다 <b>5개</b>, 두 그림이 <b>겹치는 영역에 골고루</b> 흩어지게.
+  <b>좋은 점:</b> 창문·간판 글자·타일의 뾰족한 모서리. <b>피할 것:</b> 하늘, 흐린 곳, 움직이는 사람·차, 반복 무늬에서 헷갈리는 곳.
+  <b>조작:</b> 휠 = 확대/축소, 드래그 = 이동, 점 드래그 = 위치 수정, Delete = 선택한 점 삭제. 크게 확대해서 픽셀 단위로 찍으세요.
+  <b>확인:</b> 아래 표의 <b>확대 미리보기</b>에서 왼쪽·오른쪽 십자선이 같은 지점에 있는지 눈으로 보세요.
+</div>
+<div class="status" id="status">불러오는 중…</div>
+<div class="views">
+  <div class="view" id="vL"><div class="cap"><span id="nameL">left</span><span id="posL"></span></div><canvas id="cL"></canvas></div>
+  <div class="view" id="vR"><div class="cap"><span id="nameR">right</span><span id="posR"></span></div><canvas id="cR"></canvas></div>
+</div>
+<div class="row">
+  <span class="small" id="outpath"></span>
+</div>
+<table id="tbl"></table>
+<script>
+const S = { pairs: [], cur: 0, pts: {}, pending: {}, sel: null, resid: {}, perPair: 5 };
+const views = {};
+const WARN_PX = 3;   // hint only: clean clicks (1 px noise) stay below ~3 px in 95-99% of simulated pairs
+const COLORS = ['#ff3b30', '#ffcc00', '#34c759', '#00c7ff', '#ff2d95', '#af52de', '#ff9500', '#5ac8fa', '#ffffff', '#a2845e'];
+
+function status(msg, cls) { const el = document.getElementById('status'); el.textContent = msg; el.className = 'status ' + (cls || ''); }
+function key() { return S.pairs[S.cur].key; }
+function rows() { return S.pts[key()] || (S.pts[key()] = []); }
+
+function makeView(side) {
+  const cv = document.getElementById('c' + side), ctx = cv.getContext('2d');
+  const v = { side, cv, ctx, img: new Image(), s: 1, tx: 0, ty: 0, drag: null };
+  v.img.onload = () => { fit(v); draw(v); renderTable(); };
+  views[side] = v;
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+    const f = Math.pow(1.0015, -e.deltaY);
+    const ns = Math.min(Math.max(v.s * f, v.fitS * 0.9), 24);
+    v.tx = X - (X - v.tx) * ns / v.s; v.ty = Y - (Y - v.ty) * ns / v.s; v.s = ns; draw(v);
+  }, { passive: false });
+  cv.addEventListener('mousedown', e => {
+    const r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+    const hit = hitPoint(v, X, Y);
+    v.drag = { X, Y, tx: v.tx, ty: v.ty, moved: false, hit };
+    if (hit) { S.sel = hit; drawAll(); }
+  });
+  window.addEventListener('mousemove', e => {
+    const r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+    if (X >= 0 && Y >= 0 && X <= r.width && Y <= r.height) {
+      const p = toImg(v, X, Y); document.getElementById('pos' + side).textContent = `x ${p[0].toFixed(1)}  y ${p[1].toFixed(1)}  (×${(v.s).toFixed(2)})`;
+    }
+    if (!v.drag) return;
+    const dx = X - v.drag.X, dy = Y - v.drag.Y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) v.drag.moved = true;
+    if (!v.drag.moved) return;
+    if (v.drag.hit) { const p = toImg(v, X, Y); setPoint(v.drag.hit, p); drawAll(); }
+    else { v.tx = v.drag.tx + dx; v.ty = v.drag.ty + dy; draw(v); }
+  });
+  window.addEventListener('mouseup', e => {
+    if (!v.drag) return;
+    const d = v.drag; v.drag = null;
+    if (d.hit && d.moved) { persist(); check(); return; }
+    if (d.moved || d.hit) return;
+    const r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+    if (X < 0 || Y < 0 || X > r.width || Y > r.height) return;
+    place(side, toImg(v, X, Y));
+  });
+  new ResizeObserver(() => { if (v.ready) resize(v); else fit(v); draw(v); }).observe(cv);
+}
+
+function toImg(v, X, Y) { return [(X - v.tx) / v.s - 0.5, (Y - v.ty) / v.s - 0.5]; }
+function toScr(v, x, y) { return [v.tx + (x + 0.5) * v.s, v.ty + (y + 0.5) * v.s]; }
+function resize(v) {               // match the canvas backing store to its CSS size; keep the current zoom
+  const r = v.cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  v.cv.width = Math.round(r.width * dpr); v.cv.height = Math.round(r.height * dpr);
+  if (v.img.naturalWidth) v.fitS = Math.min(r.width / v.img.naturalWidth, r.height / v.img.naturalHeight);
+  return r;
+}
+function fit(v) {                  // whole frame visible, centred
+  const r = resize(v);
+  if (!v.img.naturalWidth) return;
+  v.s = v.fitS; v.tx = (r.width - v.img.naturalWidth * v.s) / 2; v.ty = (r.height - v.img.naturalHeight * v.s) / 2;
+  v.ready = true;
+}
+function ptsFor(side) {
+  const out = []; rows().forEach((r, i) => out.push({ i, x: side === 'L' ? r[0] : r[2], y: side === 'L' ? r[1] : r[3] }));
+  const pd = S.pending[key()]; if (pd && side === 'L') out.push({ i: rows().length, x: pd[0], y: pd[1], pending: true });
+  return out;
+}
+function hitPoint(v, X, Y) {
+  for (const p of ptsFor(v.side)) { const [sx, sy] = toScr(v, p.x, p.y); if (Math.hypot(sx - X, sy - Y) < 9) return { side: v.side, i: p.i, pending: !!p.pending }; }
+  return null;
+}
+function setPoint(h, p) {
+  if (h.pending) { S.pending[key()] = p; return; }
+  const r = rows()[h.i]; if (h.side === 'L') { r[0] = p[0]; r[1] = p[1]; } else { r[2] = p[0]; r[3] = p[1]; }
+}
+function place(side, p) {
+  const k = key();
+  if (side === 'L') {
+    if (rows().length >= S.perPair && !S.pending[k]) { status(`이 쌍은 이미 ${S.perPair}개예요. 고치려면 점을 드래그하거나 Delete로 지우세요.`, 'warn'); return; }
+    S.pending[k] = p; S.sel = { side: 'L', i: rows().length, pending: true };
+  } else {
+    const pd = S.pending[k];
+    if (!pd) { status('먼저 왼쪽 그림에서 점을 찍어 주세요.', 'warn'); return; }
+    rows().push([pd[0], pd[1], p[0], p[1]]); delete S.pending[k]; S.sel = { side: 'R', i: rows().length - 1 };
+    persist(); check();
+  }
+  drawAll(); guide();
+}
+function guide() {
+  const n = rows().length, pd = S.pending[key()];
+  document.getElementById('vL').classList.toggle('expect', !pd && n < S.perPair);
+  document.getElementById('vR').classList.toggle('expect', !!pd);
+  if (pd) status(`점 ${n + 1}: 오른쪽 그림에서 같은 지점을 클릭하세요.`);
+  else if (n < S.perPair) status(`점 ${n + 1}/${S.perPair}: 왼쪽 그림에서 점을 클릭하세요.`);
+  else {
+    const m = S.resid[key()];
+    if (m !== undefined && m !== null && m > WARN_PX) status(`이 쌍 완료. 단, 5점이 서로 조금 안 맞아요 (H 하나로 맞춘 최대 잔차 ${m.toFixed(1)} px). 어느 점인지는 숫자로 알 수 없으니, 아래 확대 미리보기에서 각 점을 확인하세요.`, 'warn');
+    else status(`이 쌍 완료 (${n}/${S.perPair}${m != null ? `, 최대 잔차 ${m.toFixed(1)} px` : ''}). 아래 확대 미리보기를 확인하고 다음 쌍으로 넘어가거나 [저장]을 누르세요.`, 'ok');
+  }
+  renderTabs(); renderTable();
+}
+function draw(v) {
+  const c = v.ctx, dpr = window.devicePixelRatio || 1;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#222'; c.fillRect(0, 0, v.cv.width, v.cv.height);
+  if (!v.img.naturalWidth) return;
+  c.setTransform(dpr * v.s, 0, 0, dpr * v.s, dpr * v.tx, dpr * v.ty);
+  c.imageSmoothingEnabled = v.s < 2; c.drawImage(v.img, 0, 0);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (const p of ptsFor(v.side)) {
+    const [X, Y] = toScr(v, p.x, p.y), col = COLORS[p.i % COLORS.length];
+    const sel = S.sel && S.sel.side === v.side && S.sel.i === p.i;
+    c.lineWidth = sel ? 2.5 : 1.5; c.strokeStyle = '#000'; c.beginPath(); c.arc(X, Y, 8, 0, 7); c.stroke();
+    c.strokeStyle = col; c.lineWidth = sel ? 2 : 1.2; c.beginPath(); c.arc(X, Y, 7, 0, 7); c.stroke();
+    c.beginPath(); c.moveTo(X - 12, Y); c.lineTo(X - 3, Y); c.moveTo(X + 3, Y); c.lineTo(X + 12, Y);
+    c.moveTo(X, Y - 12); c.lineTo(X, Y - 3); c.moveTo(X, Y + 3); c.lineTo(X, Y + 12); c.stroke();
+    c.font = 'bold 13px sans-serif'; c.fillStyle = '#000'; c.fillText(p.i + 1 + (p.pending ? '?' : ''), X + 10, Y - 9);
+    c.fillStyle = col; c.fillText(p.i + 1 + (p.pending ? '?' : ''), X + 9, Y - 10);
+  }
+}
+function drawAll() { draw(views.L); draw(views.R); }
+function renderTabs() {
+  const t = document.getElementById('tabs'); t.innerHTML = '';
+  S.pairs.forEach((p, i) => {
+    const b = document.createElement('button'); const n = (S.pts[p.key] || []).length;
+    const m = S.resid[p.key], warn = n >= S.perPair && m != null && m > WARN_PX;
+    b.className = 'tab' + (i === S.cur ? ' active' : '') + (n >= S.perPair && !warn ? ' done' : '') + (warn ? ' warn' : '');
+    b.textContent = `${p.key} (${n}/${S.perPair})`; b.onclick = () => select(i); t.appendChild(b);
+  });
+}
+function renderTable() {
+  const r = rows();
+  let h = '<tr><th>#</th><th>x</th><th>y</th><th>x′</th><th>y′</th><th>확대: 왼쪽 | 오른쪽</th><th></th></tr>';
+  r.forEach((q, i) => {
+    h += `<tr><td>${i + 1}</td><td>${q[0].toFixed(1)}</td><td>${q[1].toFixed(1)}</td><td>${q[2].toFixed(1)}</td><td>${q[3].toFixed(1)}</td>` +
+         `<td><canvas class="loupe" id="lpL${i}"></canvas> <canvas class="loupe" id="lpR${i}"></canvas></td><td><button onclick="delRow(${i})">삭제</button></td></tr>`;
+  });
+  document.getElementById('tbl').innerHTML = h;
+  r.forEach((q, i) => { loupe('lpL' + i, views.L.img, q[0], q[1]); loupe('lpR' + i, views.R.img, q[2], q[3]); });
+}
+function loupe(id, img, x, y) {    // 21x21-pixel crop around (x, y), nearest-neighbour, crosshair at the point
+  const c = document.getElementById(id); if (!c || !img.naturalWidth) return;
+  const dpr = window.devicePixelRatio || 1, W = 84, half = 10.5;
+  c.width = W * dpr; c.height = W * dpr; const g = c.getContext('2d');
+  g.imageSmoothingEnabled = false; g.fillStyle = '#222'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, x + 0.5 - half, y + 0.5 - half, 2 * half, 2 * half, 0, 0, c.width, c.height);
+  const k = c.width / 2; g.strokeStyle = '#ff3b30'; g.lineWidth = dpr;
+  g.beginPath(); g.moveTo(k, 0); g.lineTo(k, k - 6 * dpr); g.moveTo(k, k + 6 * dpr); g.lineTo(k, c.height);
+  g.moveTo(0, k); g.lineTo(k - 6 * dpr, k); g.moveTo(k + 6 * dpr, k); g.lineTo(c.width, k); g.stroke();
+}
+function delRow(i) { rows().splice(i, 1); S.sel = null; persist(); check(); drawAll(); guide(); }
+function select(i) {
+  S.cur = i; S.sel = null; const p = S.pairs[i];
+  document.getElementById('nameL').textContent = '왼쪽 (x, y): ' + p.left_name;
+  document.getElementById('nameR').textContent = '오른쪽 (x′, y′): ' + p.right_name;
+  views.L.img.src = p.left; views.R.img.src = p.right; guide();
+}
+function persist() { localStorage.setItem('cp:' + S.out, JSON.stringify(S.pts)); }
+async function check() {
+  const k = key(), r = rows();
+  if (r.length < 5) { S.resid[k] = null; guide(); return; }
+  const res = await fetch('/api/check', { method: 'POST', body: JSON.stringify({ rows: r }) }).then(x => x.json());
+  S.resid[k] = res.max_residual; guide();
+}
+async function save() {
+  const res = await fetch('/api/save', { method: 'POST', body: JSON.stringify({ points: S.pts }) }).then(x => x.json());
+  const incomplete = S.pairs.filter(p => (S.pts[p.key] || []).length < S.perPair).map(p => p.key);
+  status(`저장했어요: ${res.path}` + (incomplete.length ? `  (아직 덜 찍은 쌍: ${incomplete.join(', ')})` : '  — 모든 쌍 완료!'), incomplete.length ? 'warn' : 'ok');
+}
+document.getElementById('save').onclick = save;
+document.getElementById('fit').onclick = () => { fit(views.L); fit(views.R); drawAll(); };
+document.getElementById('undo').onclick = () => {
+  const k = key(); if (S.pending[k]) delete S.pending[k]; else rows().pop(); S.sel = null; persist(); check(); drawAll(); guide();
+};
+window.addEventListener('keydown', e => {
+  if (e.key === 'f' || e.key === 'F') document.getElementById('fit').click();
+  if (e.key === 'z' || e.key === 'Z') document.getElementById('undo').click();
+  if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel) {
+    if (S.sel.pending) delete S.pending[key()]; else rows().splice(S.sel.i, 1);
+    S.sel = null; persist(); check(); drawAll(); guide(); e.preventDefault();
+  }
+});
+(async () => {
+  makeView('L'); makeView('R');
+  const s = await fetch('/api/session').then(x => x.json());
+  S.pairs = s.pairs; S.perPair = s.per_pair; S.out = s.out;
+  document.getElementById('title').textContent = s.title;
+  document.getElementById('outpath').textContent = '저장 위치: ' + s.out;
+  const local = JSON.parse(localStorage.getItem('cp:' + s.out) || '{}');
+  S.pts = Object.keys(s.existing).length ? s.existing : local;
+  select(0);
+  for (let i = 0; i < S.pairs.length; i++) { S.cur = i; await check(); }
+  select(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+{
+  "set1": {
+    "frames": [
+      "frame_000.jpg",
+      "frame_001.jpg",
+      "frame_002.jpg",
+      "frame_003.jpg"
+    ],
+    "src_frames": [
+      5,
+      227,
+      454,
+      592
+    ],
+    "reference": 1,
+    "canvas": [
+      4721,
+      1839
+    ],
+    "pairs": [
+      {
+        "pair": "0-1",
+        "kp_a": 1686,
+        "kp_b": 2249,
+        "matches": 291,
+        "inliers": 110,
+        "inlier_ratio": 0.37800687285223367
+      },
+      {
+        "pair": "1-2",
+        "kp_a": 2249,
+        "kp_b": 2021,
+        "matches": 339,
+        "inliers": 132,
+        "inlier_ratio": 0.3893805309734513
+      },
+      {
+        "pair": "2-3",
+        "kp_a": 2021,
+        "kp_b": 2022,
+        "matches": 875,
+        "inliers": 662,
+        "inlier_ratio": 0.7565714285714286
+      }
+    ],
+    "pair_H": [
+      [
+        [
+          2.071077946866278,
+          0.07081222173128629,
+          -1193.4999924767912
+        ],
+        [
+          0.20374790751351313,
+          1.6913529240091423,
+          -174.29114151960007
+        ],
+        [
+          0.0007688254282732412,
+          2.310323303374296e-05,
+          1.0
+        ]
+      ],
+      [
+        [
+          1.893601130758598,
+          0.02625622812173557,
+          -994.924221408447
+        ],
+        [
+          0.16809630170730974,
+          1.6129181110686137,
+          -165.70305962658878
+        ],
+        [
+          0.0006834434167636051,
+          1.858826331655102e-05,
+          1.0
+        ]
+      ],
+      [
+        [
+          1.3551287531933716,
+          -0.0099581566357667,
+          -392.5241788837933
+        ],
+        [
+          0.09052821398863217,
+          1.206434542953681,
+          -70.45221491415943
+        ],
+        [
+          0.0002725142646365945,
+          -5.360448536341048e-06,
+          1.0
+        ]
+      ]
+    ],
+    "time_s": {
+      "features": 1.25030055642128e-07,
+      "pairs": 1.2206764579750597,
+      "warp": 1.7681166669353843,
+      "blend": 0.5028681670082733
+    },
+    "config": "PipelineConfig(detector='sift', sift=SiftConfig(n_scales=3, sigma0=1.6, sigma_n=0.5, n_octaves=0, contrast_thr=0.01, border=5, max_kp=0, double_image=False, subpixel=True, edge_ratio=10.0, ori_gauss=True, ori_smooth=True, ori_interp=True, multi_ori=True, desc_scale=True, desc_bilinear=True, desc_gauss=True, desc_trilinear=True, desc_clip=0.2, rootsift=False), max_kp=5000, ratio=0.75, mutual=False, ransac_iters=2000, tau=3.0, normalize=True, refit=True, check_degenerate=True, solver='eig', adaptive=False, seed=0, reference='middle', warp='inverse', interp='bilinear', band='overlap')"
+  },
+  "set2": {
+    "frames": [
+      "frame_000.jpg",
+      "frame_001.jpg",
+      "frame_002.jpg"
+    ],
+    "src_frames": [
+      6,
+      215,
+      317
+    ],
+    "reference": 1,
+    "canvas": [
+      2306,
+      1050
+    ],
+    "pairs": [
+      {
+        "pair": "0-1",
+        "kp_a": 2029,
+        "kp_b": 2243,
+        "matches": 110,
+        "inliers": 56,
+        "inlier_ratio": 0.509090909090909
+      },
+      {
+        "pair": "1-2",
+        "kp_a": 2243,
+        "kp_b": 1923,
+        "matches": 209,
+        "inliers": 83,
+        "inlier_ratio": 0.39712918660287083
+      }
+    ],
+    "pair_H": [
+      [
+        [
+          1.7382812575175366,
+          -0.10779885972551163,
+          -715.3807947744551
+        ],
+        [
+          0.1512594184751412,
+          1.5207675777081924,
+          -194.55410135257938
+        ],
+        [
+          0.0006019732247104452,
+          7.754128938476838e-05,
+          1.0
+        ]
+      ],
+      [
+        [
+          1.1003806000909018,
+          -0.08235505957180742,
+          -140.41125094275284
+        ],
+        [
+          0.022729825716131292,
+          1.083495923262702,
+          -37.099334003189114
+        ],
+        [
+          8.880772227756909e-05,
+          4.6509109417205986e-05,
+          1.0
+        ]
+      ]
+    ],
+    "time_s": {
+      "features": 4.202593117952347e-08,
+      "pairs": 0.68682116700802,
+      "warp": 0.5541897499933839,
+      "blend": 0.1796078330371529
+    },
+    "config": "PipelineConfig(detector='sift', sift=SiftConfig(n_scales=3, sigma0=1.6, sigma_n=0.5, n_octaves=0, contrast_thr=0.01, border=5, max_kp=0, double_image=False, subpixel=True, edge_ratio=10.0, ori_gauss=True, ori_smooth=True, ori_interp=True, multi_ori=True, desc_scale=True, desc_bilinear=True, desc_gauss=True, desc_trilinear=True, desc_clip=0.2, rootsift=False), max_kp=5000, ratio=0.75, mutual=False, ransac_iters=2000, tau=3.0, normalize=True, refit=True, check_degenerate=True, solver='eig', adaptive=False, seed=0, reference='middle', warp='inverse', interp='bilinear', band='overlap')"
+  }
+}

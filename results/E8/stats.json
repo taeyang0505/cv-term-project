@@ -1,0 +1,84 @@
+{
+  "summary": [
+    {
+      "reference": "first (frame 0)",
+      "canvas W": null,
+      "canvas H": null,
+      "canvas Mpx": null,
+      "frames crossing the horizon (w<=0)": 1,
+      "canvas without those frames": "9744x5626",
+      "stretch first frame": 1.0,
+      "stretch last frame": null,
+      "max finite stretch": 29.228611641641965
+    },
+    {
+      "reference": "middle (frame 1)",
+      "canvas W": 4721,
+      "canvas H": 1839,
+      "canvas Mpx": 8.681919,
+      "frames crossing the horizon (w<=0)": 0,
+      "canvas without those frames": "4721x1839",
+      "stretch first frame": 1.8731283547529236,
+      "stretch last frame": 3.655350868456667,
+      "max finite stretch": 3.655350868456667
+    }
+  ],
+  "per_frame": [
+    {
+      "reference": "first",
+      "frame": 0,
+      "area_stretch": 1.0,
+      "in_front": true,
+      "min_corner_w": 1.0
+    },
+    {
+      "reference": "first",
+      "frame": 1,
+      "area_stretch": 1.646797437501316,
+      "in_front": true,
+      "min_corner_w": 0.5247852272939437
+    },
+    {
+      "reference": "first",
+      "frame": 2,
+      "area_stretch": 29.228611641641965,
+      "in_front": true,
+      "min_corner_w": 0.11427517071994975
+    },
+    {
+      "reference": "first",
+      "frame": 3,
+      "area_stretch": null,
+      "in_front": false,
+      "min_corner_w": -0.1400306859495155
+    },
+    {
+      "reference": "middle",
+      "frame": 0,
+      "area_stretch": 1.8731283547529236,
+      "in_front": true,
+      "min_corner_w": 0.9996040356693465
+    },
+    {
+      "reference": "middle",
+      "frame": 1,
+      "area_stretch": 1.0,
+      "in_front": true,
+      "min_corner_w": 1.0
+    },
+    {
+      "reference": "middle",
+      "frame": 2,
+      "area_stretch": 1.6201324800264068,
+      "in_front": true,
+      "min_corner_w": 0.5347716086153369
+    },
+    {
+      "reference": "middle",
+      "frame": 3,
+      "area_stretch": 3.655350868456667,
+      "in_front": true,
+      "min_corner_w": 0.3291406636179478
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "pairs": [
+    {
+      "set": "set1",
+      "pair": "0-1",
+      "matches": 291,
+      "H1 inliers": 110,
+      "H1 inlier ratio": 0.37800687285223367,
+      "H2 inliers (on H1 outliers)": 87,
+      "median residual under H1 px": 5.783275242538235,
+      "% matches with residual > 10 px": 35.051546391752574,
+      "dx spread (p90 - p10) px": 45.533966064453125
+    },
+    {
+      "set": "set1",
+      "pair": "1-2",
+      "matches": 339,
+      "H1 inliers": 132,
+      "H1 inlier ratio": 0.3893805309734513,
+      "H2 inliers (on H1 outliers)": 85,
+      "median residual under H1 px": 4.178975200214418,
+      "% matches with residual > 10 px": 11.209439528023598,
+      "dx spread (p90 - p10) px": 49.341204833984364
+    },
+    {
+      "set": "set1",
+      "pair": "2-3",
+      "matches": 875,
+      "H1 inliers": 662,
+      "H1 inlier ratio": 0.7565714285714286,
+      "H2 inliers (on H1 outliers)": 150,
+      "median residual under H1 px": 1.750157986785556,
+      "% matches with residual > 10 px": 1.9428571428571426,
+      "dx spread (p90 - p10) px": 42.62208251953126
+    },
+    {
+      "set": "set2",
+      "pair": "0-1",
+      "matches": 110,
+      "H1 inliers": 56,
+      "H1 inlier ratio": 0.509090909090909,
+      "H2 inliers (on H1 outliers)": 0,
+      "median residual under H1 px": 2.1747336604655834,
+      "% matches with residual > 10 px": 45.45454545454545,
+      "dx spread (p90 - p10) px": 465.67759094238284
+    },
+    {
+      "set": "set2",
+      "pair": "1-2",
+      "matches": 209,
+      "H1 inliers": 83,
+      "H1 inlier ratio": 0.39712918660287083,
+      "H2 inliers (on H1 outliers)": 55,
+      "median residual under H1 px": 19.909786591070485,
+      "% matches with residual > 10 px": 54.54545454545454,
+      "dx spread (p90 - p10) px": 126.728662109375
+    }
+  ],
+  "checkpoints_set2": []
+}

@@ -1,0 +1,6 @@
+set,pair,matches,H1 inliers,H1 inlier ratio,H2 inliers (on H1 outliers),median residual under H1 px,% matches with residual > 10 px,dx spread (p90 - p10) px
+set1,0-1,291,110,0.378,87,5.7833,35.0515,45.534
+set1,1-2,339,132,0.3894,85,4.179,11.2094,49.3412
+set1,2-3,875,662,0.7566,150,1.7502,1.9429,42.6221
+set2,0-1,110,56,0.5091,0,2.1747,45.4545,465.6776
+set2,1-2,209,83,0.3971,55,19.9098,54.5455,126.7287

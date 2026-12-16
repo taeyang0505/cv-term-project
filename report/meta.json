@@ -1,0 +1,18 @@
+{
+  "_note": "author and github still to fill in; stabilization/HDR/AE-AF lock: confirm",
+  "title": "Panorama Stitching from a Phone Video",
+  "course": "Computer Vision, Fall 2026 — Term Project",
+  "author": "Taeyang Hong (홍태양), 12214208",
+  "date": "2026-12-16",
+  "github": "https://github.com/taeyang0505/cv-term-project",
+  "videos": "data/videos/set2.mov in the repository; set1.mov (127 MB) is above GitHub's 100 MB limit — TODO: cloud link",
+  "phone": "iPhone 15 Pro, iOS 27.2",
+  "camera_app": "built-in Camera app, Video mode",
+  "lens": "main 1× lens (6.7 mm), zoom unchanged",
+  "resolution_fps": "3840 × 2160, 30 fps, HEVC (frames resized to 1280 × 720)",
+  "stabilization": "iOS default (not changed)",
+  "exposure_focus": "not locked (automatic exposure and focus); the brightness step at the seams (E6) is partly this",
+  "hdr": "iOS default (not changed)",
+  "set1_place": "Inha University campus, garden beside a building, 2026-12-14 21:47 (night). Building 15–30 m away; a tree and picnic tables 2–5 m away. First 20.0 s of a 29 s take (IMG_7973).",
+  "set2_place": "same campus, 2026-12-14 19:36 (night). Walking about 2–3 m sideways past a tree about 1 m away; building behind (IMG_7972)."
+}
