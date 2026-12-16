@@ -1,5 +1,5 @@
 {
- "lecture descriptor": "강의 방식 기술자",
+ "lecture descriptor": "강의대로 만든 디스크립터",
  "scale-proportional window": "영역 크기를 특징점 크기에 비례",
  "1.5x / 3x fail: window in octave pixels, not in units of the key-point scale": "1.5×·3×에서 실패: 영역 크기가 특징점 크기를 따라가지 않음",
  "bilinear sampling": "쌍선형 보간으로 값 읽기",
