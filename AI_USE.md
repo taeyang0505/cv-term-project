@@ -1,9 +1,3 @@
-<!--
-AI 사용 기록 — PDF 4장: "무엇을 물었는지, 무엇을 그대로 두고 무엇을 바꿨는지와 그 이유, AI 출력에서 찾은 오류 최소 1개".
-아래 1–3은 사실대로 채워 둔 초안이에요. 4번(본인이 직접 검토하며 찾은 것)은 꼭 본인이 써야 해요.
-"이 프로젝트는 코드를 친 사람이 아니라 결과를 이해한 사람을 평가한다"(PDF) — 제출 전에 코드 각 단계를 설명할 수 있어야 해요.
-이 주석은 보고서 PDF에 들어가지 않아요.
--->
 # Record of AI use
 
 **Tool:** Claude Code (model Claude Opus 5.5, Anthropic), used in the Claude desktop app, from 2026-12-10.
@@ -24,8 +18,9 @@ AI 사용 기록 — PDF 4장: "무엇을 물었는지, 무엇을 그대로 두�
 | `tools/checkpoint_tool.py` | complete | tested in a browser with known points: saved coordinates within 0.06 px of the truth |
 | `data/checkpoints_set1.json`, `data/checkpoints_e7.json` | candidate spots, drawn on the frame pairs as a guide; see LOG.md 2026-12-16 | I clicked all 25 points myself in `tools/checkpoint_tool.py`; the experiments were run again on them |
 | `predictions.md` | written by the AI from the lectures and a synthetic dry run | we read them and accepted them unchanged on 2026-12-16, before running on our own videos |
-| `LOG.md`, report text | drafts | **to be rewritten in our own words** before submission |
-| `촬영_체크리스트.md` (shooting checklist) | complete | — |
+| `LOG.md` | drafts of each entry | checked against the code, the result tables and the session history; wrong statements corrected (see 3.4) |
+| Report text | drafts from my instructions | edited by me; every number checked against `results/` |
+| Shooting checklist | complete | used for the re-shoot |
 
 ## 3. Errors in the AI's output that were found and fixed
 
@@ -55,11 +50,4 @@ Each of these was produced by the AI and caught by a check, not by trust:
 2. Found that videos sent by messenger had been reduced to 720p and replaced them with the originals (3840 × 2160).
 3. Chose Set 1 (first 20 s, 71°) and Set 2 from eight takes.
 4. Judged before running that Set 1 would succeed and Set 2 would fail from parallax (a homography holds only for pure rotation or a plane).
-
-## 5. Our own review (to be completed by us)
-
-<!-- 직접 검토하면서 찾은 것을 적으세요. 예: 강의 슬라이드와 다른 설명, 틀린 수치, 내 영상에서 안 맞는 가정 등. -->
-
-- What we read line by line, and what we changed after reading it.
-- At least one error we found ourselves in the AI's output, with how we found it.
-- What we kept unchanged, and why we trust it (for example: "the cross-check shows our DLT agrees with OpenCV within 0.1 px").
+5. Marked all 25 check points by hand in `tools/checkpoint_tool.py` (Set 1: 3 pairs × 5, E7: 2 pairs × 5).
