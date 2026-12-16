@@ -24,7 +24,7 @@ Tested with Python 3.10, NumPy 1.26, OpenCV 4.13 and Matplotlib 3.8.
 ## Data layout
 
 ```
-data/videos/set1.mov          Set 1: rotation in place (60-80 deg, < 10 deg/s)
+data/videos/set1.mov          Set 1: rotation in place (60-80 deg, < 10 deg/s) — not in the repo, see LINKS.md
 data/videos/set2.mov          Set 2: walking 2-3 m sideways, an object within 1 m
 data/set1_frames/             frames for the panorama (extract_frames.py, ~60 % overlap) + summary.json
 data/set1_every{5,15,30,60}/  frames for E7 + summary.json
@@ -34,11 +34,11 @@ data/checkpoints_e7.json      hand-marked points for E7 (reference frame vs. las
 data/checkpoints_set2.json    optional, for E9
 ```
 
-A video larger than 100 MB cannot go on GitHub. If that happens:
+`set1.mov` (127 MB) is larger than GitHub's 100 MB limit, so it is not in the repository. Download it from Google Drive and put it at `data/videos/set1.mov`:
 
-1. Add the video to `.gitignore`.
-2. Upload it to cloud storage.
-3. Put the link in `data/videos/LINKS.md`.
+https://drive.google.com/file/d/1Zik_SXeBL644KtLwjcC7uMRcUF6hnZcf/view?usp=sharing
+
+The same link is in `data/videos/LINKS.md`.
 
 ## How to reproduce every number
 

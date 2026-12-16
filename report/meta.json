@@ -1,11 +1,11 @@
 {
-  "_note": "author and github still to fill in; stabilization/HDR/AE-AF lock: confirm",
+  "_note": "capture settings as recorded by the author on 2026-12-16",
   "title": "Panorama Stitching from a Phone Video",
   "course": "Computer Vision, Fall 2026 — Term Project",
   "author": "Taeyang Hong (홍태양), 12214208",
   "date": "2026-12-16",
   "github": "https://github.com/taeyang0505/cv-term-project",
-  "videos": "data/videos/set2.mov in the repository; set1.mov (127 MB) is above GitHub's 100 MB limit — TODO: cloud link",
+  "videos": "set1.mov (127 MB, above GitHub's 100 MB limit): https://drive.google.com/file/d/1Zik_SXeBL644KtLwjcC7uMRcUF6hnZcf/view?usp=sharing · set2.mov: data/videos/ in the repository",
   "phone": "iPhone 15 Pro, iOS 27.2",
   "camera_app": "built-in Camera app, Video mode",
   "lens": "main 1× lens (6.7 mm), zoom unchanged",
