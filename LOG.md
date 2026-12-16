@@ -154,20 +154,18 @@ Each entry lists:
   - IMG_7974, 7975: they swept 107° and 112°. Kept as spares.
 - *Watch for:* the picnic table and front tree in Set 1 are only 2–3 m away. A hand-held rotation is not about the lens centre, so these may ghost slightly.
 
-## 2026-12-16 — Check points marked with AI help
+## 2026-12-16 — Check points: AI candidates first, then marked by hand
 
 - *What:* `data/checkpoints_set1.json` (3 pairs × 5) and `data/checkpoints_e7.json` (pairs 240-540 and 0-240 × 5).
-- *How:*
-  1. The AI assistant chose each spot by eye in frame A (window corners, a tree fork, the curb joints, a table corner, a bolt).
-  2. It guessed the spot in frame B by eye.
-  3. It refined the guess with normalised cross-correlation of a 41 × 41 patch (`tools/checkpoint_refine.py`).
-  4. It kept a point only when ×4 loupes of both frames showed the same spot. Six of the 31 candidates were rejected, mostly foliage and one wrong window.
-- *Independence:* no SIFT, ratio test, RANSAC or homography was used. The points do not come from the pipeline being evaluated.
-- *Not done:* Set 2 check points (optional for E9). The near tree moves differently from the background, so a rough background shift for the first guess was unreliable.
+- *First version (morning):* the AI assistant chose each spot by eye, refined it with normalised cross-correlation of a 41 × 41 patch (`tools/checkpoint_refine.py`) and checked it on ×4 loupes. Six of the 31 candidates were rejected, mostly foliage and one wrong window.
+- *Final version (evening):* the AI drew its spots on the frame pairs as a guide, and I clicked all 25 points myself in `tools/checkpoint_tool.py`. My points lie 2–31 px from the AI's. One homography through each pair's five points leaves at most 5.2 / 3.1 / 4.4 px (Set 1) and 7.5 / 8.7 px (E7).
+- *Effect:* E1a, E2, E3, E4 and E7 were run again on the hand-marked points. Every check-point error in the report comes from them. The conclusions did not change.
+- *Independence:* no SIFT, ratio test, RANSAC or homography was used to place the points. They do not come from the pipeline being evaluated.
+- *Not done:* Set 2 check points (optional for E9).
 
-## 2026-12-16 — Set 1 is not a pure rotation: check-point errors of 2–10 px
+## 2026-12-16 — Set 1 is not a pure rotation: check-point errors of 4–11 px
 
-- *Symptom:* E3 mean check-point error by pair: 10.0 px (0-1), 6.2 px (1-2), 2.2 px (2-3). Only 38–39 % of the matches in pairs 0-1 and 1-2 are RANSAC inliers, against 76 % in pair 2-3. The stitched panorama still looks aligned.
-- *Check of the check points:* one homography fitted to the five points of each pair leaves residuals at most 6.7 / 1.5 / 0.4 px. The points agree with each other. The pipeline's H for pair 0-1 misses the far window point by 30 px and the near tree point by only 4 px. The inliers lie at x = 651–1217 (10th–90th percentile), where the near tree and the picnic table are.
+- *Symptom:* E3 mean check-point error by pair (hand-marked points): 11.4 px (0-1), 9.5 px (1-2), 4.0 px (2-3). Only 38–39 % of the matches in pairs 0-1 and 1-2 are RANSAC inliers, against 76 % in pair 2-3. The stitched panorama still looks aligned.
+- *Check of the check points:* one homography fitted to the five points of each pair leaves residuals at most 5.2 / 3.1 / 4.4 px. The points agree with each other. The inliers lie at x = 651–1217 (10th–90th percentile), where the near tree and the picnic table are.
 - *Cause (our reading):* the first half of the sweep has a tree and a table 2–3 m from the camera. A hand-held rotation is not about the lens centre, so these near objects move differently from the building. RANSAC picks the largest consistent group, which here is near the camera.
 - *Kept:* we report the numbers as they are. This is a smaller version of the Set 2 failure (E9).

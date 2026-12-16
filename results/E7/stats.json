@@ -8,8 +8,8 @@
       "inliers/pair mean": 1397.3333333333333,
       "inliers/pair min": 1200,
       "drift vs direct m->e px": 9.034670925065777,
-      "acc. error at last frame px": 5.03895423342481,
-      "acc. error at first frame px": 12.01338404344365
+      "acc. error at last frame px": 9.756196928926537,
+      "acc. error at first frame px": 12.747789260046966
     },
     {
       "every": 15,
@@ -19,8 +19,8 @@
       "inliers/pair mean": 1260.9444444444443,
       "inliers/pair min": 1092,
       "drift vs direct m->e px": 9.018820315167774,
-      "acc. error at last frame px": 4.995938269606139,
-      "acc. error at first frame px": 11.619038367830651
+      "acc. error at last frame px": 9.712449966091262,
+      "acc. error at first frame px": 12.591602106378605
     },
     {
       "every": 30,
@@ -30,8 +30,8 @@
       "inliers/pair mean": 1093.611111111111,
       "inliers/pair min": 841,
       "drift vs direct m->e px": 8.658606609037061,
-      "acc. error at last frame px": 4.95015814118016,
-      "acc. error at first frame px": 10.305225559737766
+      "acc. error at last frame px": 9.473760417375713,
+      "acc. error at first frame px": 11.64239187972069
     },
     {
       "every": 60,
@@ -41,8 +41,8 @@
       "inliers/pair mean": 802.6666666666666,
       "inliers/pair min": 500,
       "drift vs direct m->e px": 9.083318151793296,
-      "acc. error at last frame px": 5.104576313277155,
-      "acc. error at first frame px": 8.80702921594701
+      "acc. error at last frame px": 9.679242703600988,
+      "acc. error at first frame px": 10.548724862892625
     }
   ],
   "per_pair": [
@@ -1078,7 +1078,7 @@
   "direct_m_to_e": {
     "matches": 270,
     "inliers": 114,
-    "checkpoint_err_px": 9.984961949584193
+    "checkpoint_err_px": 11.07741646745795
   },
   "checkpoint_keys_needed": [
     "240-540",

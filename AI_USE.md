@@ -22,7 +22,7 @@ AI 사용 기록 — PDF 4장: "무엇을 물었는지, 무엇을 그대로 두�
 | `panorama/` (all pipeline steps) | first version of every function | unit checks against OpenCV (`tools/crosscheck.py`); synthetic video with known rotations (`tools/make_synthetic.py`) |
 | `experiments/e1a.py` … `e9.py`, `run.py` | first version | a full dry run on the synthetic video; every number traced to `stats.json` |
 | `tools/checkpoint_tool.py` | complete | tested in a browser with known points: saved coordinates within 0.06 px of the truth |
-| `data/checkpoints_set1.json`, `data/checkpoints_e7.json` | the AI picked the spots by eye and refined them with local patch correlation (no pipeline step); see LOG.md 2026-12-16 | accepted; we did not click them ourselves |
+| `data/checkpoints_set1.json`, `data/checkpoints_e7.json` | candidate spots, drawn on the frame pairs as a guide; see LOG.md 2026-12-16 | I clicked all 25 points myself in `tools/checkpoint_tool.py`; the experiments were run again on them |
 | `predictions.md` | written by the AI from the lectures and a synthetic dry run | we read them and accepted them unchanged on 2026-12-16, before running on our own videos |
 | `LOG.md`, report text | drafts | **to be rewritten in our own words** before submission |
 | `촬영_체크리스트.md` (shooting checklist) | complete | — |

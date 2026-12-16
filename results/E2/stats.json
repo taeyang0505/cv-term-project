@@ -10,7 +10,7 @@
       "iter_to_90pct_mean": 1671.1,
       "iter_to_90pct_max": 2000,
       "adaptive_iters_mean": 100000.0,
-      "checkpoint_err_px": 9.22931181694978
+      "checkpoint_err_px": 10.02944969900302
     },
     {
       "ratio": "off",
@@ -22,7 +22,7 @@
       "iter_to_90pct_mean": 609.2,
       "iter_to_90pct_max": 2000,
       "adaptive_iters_mean": 100000.0,
-      "checkpoint_err_px": 81.90909023779247
+      "checkpoint_err_px": 89.33368851972031
     },
     {
       "ratio": "off",
@@ -34,7 +34,7 @@
       "iter_to_90pct_mean": 1183.2,
       "iter_to_90pct_max": 2000,
       "adaptive_iters_mean": 523.3,
-      "checkpoint_err_px": 2.1240820254604698
+      "checkpoint_err_px": 3.7270439942263804
     },
     {
       "ratio": 0.6,
@@ -46,7 +46,7 @@
       "iter_to_90pct_mean": 579.6,
       "iter_to_90pct_max": 1910,
       "adaptive_iters_mean": 310.1,
-      "checkpoint_err_px": 14.21076361509049
+      "checkpoint_err_px": 15.078321012604766
     },
     {
       "ratio": 0.6,
@@ -58,7 +58,7 @@
       "iter_to_90pct_mean": 331.9,
       "iter_to_90pct_max": 790,
       "adaptive_iters_mean": 197.5,
-      "checkpoint_err_px": 8.060323327930996
+      "checkpoint_err_px": 12.904879522601785
     },
     {
       "ratio": 0.6,
@@ -70,7 +70,7 @@
       "iter_to_90pct_mean": 100.1,
       "iter_to_90pct_max": 194,
       "adaptive_iters_mean": 20.3,
-      "checkpoint_err_px": 2.318626675336286
+      "checkpoint_err_px": 3.643786509003359
     },
     {
       "ratio": 0.75,
@@ -82,7 +82,7 @@
       "iter_to_90pct_mean": 487.1,
       "iter_to_90pct_max": 1228,
       "adaptive_iters_mean": 388.2,
-      "checkpoint_err_px": 12.358159349407469
+      "checkpoint_err_px": 13.413267245738016
     },
     {
       "ratio": 0.75,
@@ -94,7 +94,7 @@
       "iter_to_90pct_mean": 400.5,
       "iter_to_90pct_max": 851,
       "adaptive_iters_mean": 346.7,
-      "checkpoint_err_px": 5.266498384447226
+      "checkpoint_err_px": 7.061352725824858
     },
     {
       "ratio": 0.75,
@@ -106,7 +106,7 @@
       "iter_to_90pct_mean": 102.9,
       "iter_to_90pct_max": 375,
       "adaptive_iters_mean": 27.6,
-      "checkpoint_err_px": 2.2035901754845435
+      "checkpoint_err_px": 4.067055212218069
     },
     {
       "ratio": 0.9,
@@ -118,7 +118,7 @@
       "iter_to_90pct_mean": 485.0,
       "iter_to_90pct_max": 2000,
       "adaptive_iters_mean": 2919.6,
-      "checkpoint_err_px": 9.510397839284229
+      "checkpoint_err_px": 10.583625739783376
     },
     {
       "ratio": 0.9,
@@ -130,7 +130,7 @@
       "iter_to_90pct_mean": 1275.2,
       "iter_to_90pct_max": 2000,
       "adaptive_iters_mean": 4879.8,
-      "checkpoint_err_px": 2.812444461735136
+      "checkpoint_err_px": 7.608365599100369
     },
     {
       "ratio": 0.9,
@@ -142,7 +142,7 @@
       "iter_to_90pct_mean": 476.6,
       "iter_to_90pct_max": 1039,
       "adaptive_iters_mean": 56.6,
-      "checkpoint_err_px": 2.2184116529162234
+      "checkpoint_err_px": 3.9087155756277014
     }
   ],
   "summary": [
@@ -155,7 +155,7 @@
       "adaptive iters (mean)": 66841.09999999999,
       "iters to 90% of inliers (mean)": 1154.5,
       "iters to 90% (worst run)": 2000,
-      "check-point err px": 31.087494693400902
+      "check-point err px": 34.36339407098324
     },
     {
       "ratio": 0.6,
@@ -166,7 +166,7 @@
       "adaptive iters (mean)": 175.96666666666667,
       "iters to 90% of inliers (mean)": 337.2,
       "iters to 90% (worst run)": 1910,
-      "check-point err px": 8.196571206119257
+      "check-point err px": 10.542329014736636
     },
     {
       "ratio": 0.75,
@@ -177,7 +177,7 @@
       "adaptive iters (mean)": 254.16666666666666,
       "iters to 90% of inliers (mean)": 330.1666666666667,
       "iters to 90% (worst run)": 1228,
-      "check-point err px": 6.6094159697797465
+      "check-point err px": 8.180558394593648
     },
     {
       "ratio": 0.9,
@@ -188,7 +188,7 @@
       "adaptive iters (mean)": 2618.6666666666665,
       "iters to 90% of inliers (mean)": 745.6,
       "iters to 90% (worst run)": 2000,
-      "check-point err px": 4.847084651311863
+      "check-point err px": 7.36690230483715
     }
   ],
   "tau": 3.0

@@ -9,7 +9,7 @@
       "matches": 198,
       "correct": 86,
       "precision": 0.43434343434343436,
-      "H_ref_checkpoint_err_px": 12.270314510283209
+      "H_ref_checkpoint_err_px": 14.342904460300522
     },
     {
       "test": "adjacent 0-1",
@@ -20,7 +20,7 @@
       "matches": 291,
       "correct": 66,
       "precision": 0.2268041237113402,
-      "H_ref_checkpoint_err_px": 12.270314510283209
+      "H_ref_checkpoint_err_px": 14.342904460300522
     },
     {
       "test": "adjacent 1-2",
@@ -31,7 +31,7 @@
       "matches": 152,
       "correct": 41,
       "precision": 0.26973684210526316,
-      "H_ref_checkpoint_err_px": 8.108822369483631
+      "H_ref_checkpoint_err_px": 13.657152825368485
     },
     {
       "test": "adjacent 1-2",
@@ -42,7 +42,7 @@
       "matches": 339,
       "correct": 103,
       "precision": 0.30383480825958703,
-      "H_ref_checkpoint_err_px": 8.108822369483631
+      "H_ref_checkpoint_err_px": 13.657152825368485
     },
     {
       "test": "adjacent 2-3",
@@ -53,7 +53,7 @@
       "matches": 779,
       "correct": 461,
       "precision": 0.5917843388960206,
-      "H_ref_checkpoint_err_px": 7.296909249048483
+      "H_ref_checkpoint_err_px": 7.764955162076632
     },
     {
       "test": "adjacent 2-3",
@@ -64,7 +64,7 @@
       "matches": 875,
       "correct": 446,
       "precision": 0.5097142857142857,
-      "H_ref_checkpoint_err_px": 7.296909249048483
+      "H_ref_checkpoint_err_px": 7.764955162076632
     },
     {
       "test": "downscaled 1.5x",

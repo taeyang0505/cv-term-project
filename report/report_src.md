@@ -60,7 +60,7 @@ Every number in the tables below is copied from the output of `python run.py --e
 
 {{table:E1a/table.csv|test,detector,kp_a,kp_b,repeatability,matches,correct,precision|Pair,Detector,Key-pts A,Key-pts B,Repeatability,Matches,Correct,Precision|E1a: repeatability = key-points found again within 2 px, divided by the smaller count inside the common region.}}
 
-**Result.** On the downscaled copies the prediction held: SIFT keeps 774 / 494 / 234 correct matches at 1.5× / 2× / 3×, Harris only 70 / 19 / 5, with precision falling from 0.77 to 0.08. The cause is not detection: both detectors re-find 74–85 % of their key-points on the copies. Harris describes every corner with the same 16 × 16 window, which after downscaling covers 1.5–3× more of the scene, so the descriptors no longer agree; SIFT describes each key-point at the scale it was found, which follows the content. On adjacent frames the two are close (Harris 86 / 41 / 461, SIFT 66 / 103 / 446 correct), as predicted, but repeatability is only 0.14–0.50 there: adjacent frames are about 25° apart, it is night, and the near tree and tables move differently from the background (Sec. E9), so the reference homography itself is off by 7–12 px on our check points.
+**Result.** On the downscaled copies the prediction held: SIFT keeps 774 / 494 / 234 correct matches at 1.5× / 2× / 3×, Harris only 70 / 19 / 5, with precision falling from 0.77 to 0.08. The cause is not detection: both detectors re-find 74–85 % of their key-points on the copies. Harris describes every corner with the same 16 × 16 window, which after downscaling covers 1.5–3× more of the scene, so the descriptors no longer agree; SIFT describes each key-point at the scale it was found, which follows the content. On adjacent frames the two are close (Harris 86 / 41 / 461, SIFT 66 / 103 / 446 correct), as predicted, but repeatability is only 0.14–0.50 there: adjacent frames are about 25° apart, it is night, and the near tree and tables move differently from the background (Sec. E9), so the reference homography itself is off by 8–14 px on our check points.
 
 ### E1b Improving our SIFT
 
@@ -86,7 +86,7 @@ Every number in the tables below is copied from the output of `python run.py --e
 
 {{table:E2/table.csv|ratio,matches (mean/pair),inlier ratio (mean),N needed&#44; p=0.99 (worst pair),adaptive iters (mean),iters to 90% of inliers (mean),check-point err px|Ratio,Matches/pair,Inlier ratio,N₉₉ (worst pair),Adaptive iters,Iters to 90 % inliers,Check-pt err px|E2: mean over adjacent pairs; iterations measured over 10 seeds.}}
 
-**Result.** Without the ratio test only 14.5 % of the 1985 matches per pair are inliers, worse than our predicted 30–50 %: night noise and repeated texture (windows, foliage) give many ambiguous nearest neighbours. The worst pair would need 9·10⁸ iterations for 99 % confidence, and with 2000 the check-point error is 31 px. 0.6 gives the cleanest set (inlier ratio 0.54, N₉₉ = 181); 0.75 is almost as clean (0.51, 223) with 25 % more matches; 0.9 needs 4730. Unlike our prediction the final homography is not equally good: 8.2 / 6.6 / 4.8 px at 0.6 / 0.75 / 0.9. Looser ratios keep more background matches, and because this scene has depth (E9), more background matches pull H towards the far check points. We keep 0.75 as the balance between cost and accuracy.
+**Result.** Without the ratio test only 14.5 % of the 1985 matches per pair are inliers, worse than our predicted 30–50 %: night noise and repeated texture (windows, foliage) give many ambiguous nearest neighbours. The worst pair would need 9·10⁸ iterations for 99 % confidence, and with 2000 the check-point error is 34 px. 0.6 gives the cleanest set (inlier ratio 0.54, N₉₉ = 181); 0.75 is almost as clean (0.51, 223) with 25 % more matches; 0.9 needs 4730. Unlike our prediction the final homography is not equally good: 10.5 / 8.2 / 7.4 px at 0.6 / 0.75 / 0.9. Looser ratios keep more background matches, and because this scene has depth (E9), more background matches pull H towards the far check points. We keep 0.75 as the balance between cost and accuracy.
 
 ### E3 Homography: 4-point model vs. refit, with / without normalisation
 
@@ -104,7 +104,7 @@ Every number in the tables below is copied from the output of `python run.py --e
 
 </div></div>
 
-**Result.** Refitting on all inliers lowers the error only slightly (6.24 → 6.15 px) and the spread over seeds more (1.42 → 1.27 px). The residual error is not noise that more points average out: the pairs contain points at different depths, so no single homography fits them all (pair 2-3, with less depth variation, reaches 2.2 px). Normalisation makes no difference at our resolution (6.22 vs. 6.24 px) although cond(A) drops from 2–3·10⁶ to about 3: AᵀA squares that (cond ≈ 10¹³), which double precision (10¹⁶) still survives. The origin-offset sweep shows where it breaks: at an offset of 10⁴ px (cond(A) ≈ 2·10¹⁰, squared beyond 10¹⁶) the raw eigenvector solution jumps to 36 px and to 216 px at 10⁵, while the normalised one stays at 6.56 px and SVD on A (no squaring) stays at 6.6 px. Normalisation matters once coordinates are large, as in a big canvas.
+**Result.** Refitting on all inliers lowers the error only slightly (8.44 → 8.26 px) and the spread over seeds more (2.04 → 1.93 px). The residual error is not noise that more points average out: the pairs contain points at different depths, so no single homography fits them all (pair 2-3, with less depth variation, reaches 4.0 px). Normalisation makes no difference at our resolution (8.35 vs. 8.44 px) although cond(A) drops from 2–3·10⁶ to about 3: AᵀA squares that (cond ≈ 10¹³), which double precision (10¹⁶) still survives. The origin-offset sweep shows where it breaks: at an offset of 10⁴ px (cond(A) ≈ 2·10¹⁰, squared beyond 10¹⁶) the raw eigenvector solution jumps to 36 px and to 217 px at 10⁵, while the normalised one stays at 8.17 px and SVD on A (no squaring) stays at 8.1 px. Normalisation matters once coordinates are large, as in a big canvas.
 
 ### E4 RANSAC: iterations × threshold
 
@@ -114,7 +114,7 @@ Every number in the tables below is copied from the output of `python run.py --e
 
 {{table:E4/table.csv|iters,tau,inliers (own tau),variance over runs,inliers @3px,cp err refit px|Iterations,τ px,Inliers (own τ),Variance (10 runs),Inliers at 3 px,Check-pt err px|E4: mean over adjacent pairs.}}
 
-**Result.** Our prediction assumed an inlier ratio of 0.9; on the night pairs it is about 0.4–0.5, so 20 iterations are not enough. At τ = 3 the mean inlier count rises 230 → 267 → 284 from 20 to 500 iterations, and the variance over 10 runs falls 727 → 211 → 85. τ = 1 px keeps only 78–105 inliers and gives the worst check-point error (8.3–9.3 px): correct matches are rejected for small misfits from rolling shutter and depth. Unexpectedly, τ = 10 px gives the lowest error (4.8 px at 500 iterations) and almost no variance (11.5). With a 3 px band RANSAC locks onto one depth layer; a 10 px band takes several layers, and the refit averages them, which suits the hand-marked points spread over all depths.
+**Result.** Our prediction assumed an inlier ratio of 0.9; on the night pairs it is about 0.4–0.5, so 20 iterations are not enough. At τ = 3 the mean inlier count rises 230 → 267 → 284 from 20 to 500 iterations, and the variance over 10 runs falls 727 → 211 → 85. τ = 1 px keeps only 78–105 inliers and gives the worst check-point error (10.0–10.7 px): correct matches are rejected for small misfits from rolling shutter and depth. Unexpectedly, τ = 10 px gives the lowest error (6.3 px at 500 iterations) and almost no variance (11.5). With a 3 px band RANSAC locks onto one depth layer; a 10 px band takes several layers, and the refit averages them, which suits the hand-marked points spread over all depths.
 
 ### E5 Warping: forward vs. inverse, nearest vs. bilinear
 
@@ -144,7 +144,7 @@ Every number in the tables below is copied from the output of `python run.py --e
 
 {{table:E7/table.csv|every,frames used,links m->e,inliers/pair mean,inliers/pair min,drift vs direct m->e px,acc. error at last frame px|Every N,Frames,Links ref→last,Inliers/pair,Min inliers,Drift vs direct px,Error at last frame px|E7: error on hand-marked points between the reference frame and the last frame (video frame numbers in results/E7).}}
 
-**Result.** Inliers per pair fall as the interval grows (1397 at every 5 frames, 803 at every 60, minimum 500), since overlap shrinks. The accumulated error at the last frame, however, is almost the same for every interval (4.95–5.10 px), and the drift against a direct m→e homography is about 9 px for all. Our prediction that 60 short links would compound their errors was wrong here: with 5 frames between them the pairs are nearly identical, their homographies are very precise, and the remaining 5 px is the floor set by depth in the scene, which every chain shares. Only on the long first half (frame 0 → m) does fewer links help: 12.0 px at every 5 frames, 8.8 px at every 60.
+**Result.** Inliers per pair fall as the interval grows (1397 at every 5 frames, 803 at every 60, minimum 500), since overlap shrinks. The accumulated error at the last frame, however, is almost the same for every interval (9.47–9.76 px), and the drift against a direct m→e homography is about 9 px for all. Our prediction that 60 short links would compound their errors was wrong here: with 5 frames between them the pairs are nearly identical, their homographies are very precise, and the remaining 10 px or so is the floor set by depth in the scene, which every chain shares. Only on the long first half (frame 0 → m) does fewer links help: 12.7 px at every 5 frames, 10.5 px at every 60.
 
 ### E8 Reference frame: first vs. middle
 
@@ -180,9 +180,9 @@ Every number in the tables below is copied from the output of `python run.py --e
 - *Interval:* every 60 frames was as accurate as every 5, with 11× fewer frames (E7).
 - *Reference:* the middle frame — the only finite canvas (E8).
 
-**Where did the results disagree with the lectures, and why?** The lecture descriptor works only at exact octave scales and orientation-bin centres (E1b). The eigenvector of AᵀA is fine at our resolution but squares the condition number and fails at large coordinates, where SVD on A does not (E3). The lectures treat a rotating camera as exact; our hand-held sweep at night is not, so check-point errors stay at 2–10 px whatever we choose, a wide τ beats a narrow one (E4), and more frames do not add drift (E7).
+**Where did the results disagree with the lectures, and why?** The lecture descriptor works only at exact octave scales and orientation-bin centres (E1b). The eigenvector of AᵀA is fine at our resolution but squares the condition number and fails at large coordinates, where SVD on A does not (E3). The lectures treat a rotating camera as exact; our hand-held sweep at night is not, so check-point errors stay at 4–11 px whatever we choose, a wide τ beats a narrow one (E4), and more frames do not add drift (E7).
 
-**What else did we need beyond class (not counting E1b)?** Coordinate normalisation (E3: without it the error at a 10⁴ px offset is 36 px instead of 6.6). Refitting twice on the inliers (E3). Skipping near-collinear samples in RANSAC. Detecting frames with w ≤ 0 (E8: otherwise the canvas size is meaningless). Putting the reference in the middle (E8). Normalisation and the degenerate-sample check follow Hartley & Zisserman.
+**What else did we need beyond class (not counting E1b)?** Coordinate normalisation (E3: without it the error at a 10⁴ px offset is 36 px instead of 8.2). Refitting twice on the inliers (E3). Skipping near-collinear samples in RANSAC. Detecting frames with w ≤ 0 (E8: otherwise the canvas size is meaningless). Putting the reference in the middle (E8). Normalisation and the degenerate-sample check follow Hartley & Zisserman.
 
 **Why does Set 2 fail, and which assumption does it violate?** A single homography holds only for a pure rotation or a planar scene. Walking 2–3 m sideways moves the camera centre, so image motion depends on depth: the tree 1 m away moves several times more than the building (E9: 466 px spread of displacement). RANSAC fits the background and the tree is doubled.
 
@@ -204,7 +204,7 @@ Every number in the tables below is copied from the output of `python run.py --e
 | 12-13 | First takes did not meet the protocol: 60 fps, sweep split into two clips (29°, 35°) so no single 60–80° sweep, no Set 2 | re-shot at 30 fps, one continuous sweep | — |
 | 12-14 | Takes sent through a chat app arrived as 720p | sent the originals by AirDrop (4K) | 3840 × 2160 |
 | 12-14 | New Set 1 take swept about 98° | used its first 20.0 s (lossless cut) | 71°, within 60–80° |
-| 12-16 | Check-point error 10 / 6 / 2 px per pair; only 38 % inliers in pairs 0-1, 1-2 | checked the points (one H through each five: ≤ 6.7 / 1.5 / 0.4 px) | cause: depth in the scene, not the points (E9) |
+| 12-16 | Check-point error 11 / 9 / 4 px per pair; only 38 % inliers in pairs 0-1, 1-2 | checked the points (one H through each five: ≤ 5.2 / 3.1 / 4.4 px) | cause: depth in the scene, not the points (E9) |
 
 </div>
 
@@ -219,7 +219,7 @@ Every number in the tables below is copied from the output of `python run.py --e
 - **Kept or changed, and why.** We kept code only after it passed a check:
     - OpenCV agrees with our steps: blur ≤ 3·10⁻⁷; identical ratio-test matches; RANSAC with the same inliers; inverse warp ≤ 0.008.
     - A synthetic video with known rotations gives check-point errors of about 0.7 px.
-    - The predictions were drafted by the AI and accepted by us unchanged before running on our videos. The check points were picked by the AI by eye and refined by local patch correlation (no step of the pipeline), and checked on ×4 zoomed crops. The interpretations were drafted by the AI from the result tables.
+    - The predictions were drafted by the AI and accepted by us unchanged before running on our videos. I marked the 25 check points by hand with the check-point tool, using candidate spots shown by the AI as a guide. The interpretations were drafted by the AI from the result tables.
 - **Errors found in the AI's output.**
     1. A repeatability formula that measured the drop in key-point count rather than repeats (E1a).
     2. An "iterations needed" metric that was the same for every setting (E2).
