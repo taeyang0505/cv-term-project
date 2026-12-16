@@ -70,6 +70,7 @@ code { font-family: Menlo, Consolas, monospace; font-size: 8pt; background: #f3f
 
 
 class Builder:
+    cell_map = {}
     def __init__(self, data, results, assets, dry_run):
         self.data, self.results, self.assets, self.dry = data, results, assets, dry_run
         self.todo, self.missing = [], []
@@ -183,6 +184,7 @@ class Builder:
 
         def cell(v):
             t = self.fmt(v)
+            t = self.cell_map.get(t, t)         # Korean labels for the Korean report
             num = re.fullmatch(r"[−\-+]?[\d,]*\.?\d+(e[+\-]\d+)?( %)?|∞|−∞|–", t) is not None
             return f'<td{"" if num else " class=t"}>{html.escape(t)}</td>'
         for r in rows:
@@ -306,6 +308,10 @@ def main():
     out_html = os.path.splitext(out_pdf)[0] + ".html"
     assets = os.path.join(HERE, "assets_dryrun" if a.dry_run else "assets")
     b = Builder(os.path.abspath(a.data), os.path.abspath(a.results), assets, a.dry_run)
+    ko_map = os.path.join(HERE, "cell_labels_ko.json")
+    if "_ko" in os.path.basename(a.src) and os.path.exists(ko_map):
+        with open(ko_map, encoding="utf-8") as f:
+            b.cell_map = json.load(f)
     b.build(a.src, out_html)
     print(f"HTML: {out_html}")
     if to_pdf(out_html, out_pdf):
