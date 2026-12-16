@@ -229,7 +229,23 @@ Every experiment is reproduced by `python run.py --eN`; all tables below are rea
 
 </div>
 
-**Our own part.** We filmed and chose the videos, decided which takes to reject and where to cut Set 1, and checked the result images. {{todo:Add what you read yourself and any error you found.}}
+**What we did and decided ourselves.** The AI wrote code and drafts; the data and the decisions were ours.
+
+<div class="small" markdown="1">
+
+1. **We questioned the task first (12-13).** After our first take (IMG_7906/7907) we asked why 60–80° is needed and what "walking sideways past an object within 1 m" tests. We had a Set 1 example built from our own take before filming again.
+2. **We chose the place.** When we changed location we picked the Inha campus garden: a building far away, a tree and tables close by.
+3. **We found and fixed a quality problem.** Videos sent by messenger (IMG_7960, 7971, 7972) arrived at 720p; we checked the camera format screen and re-sent the originals by AirDrop to keep 3840 × 2160.
+4. **We filmed more than ten takes over two days and chose among them.** On the night of 12-14 we filmed three Set 1 candidates (IMG_7973–7975), chose 7973 and decided to keep its first 20 s (98° → 71°); 7974 and 7975 (107°, 112°) were kept as spares.
+5. **We understood what Set 2 is for.** We asked whether it may break, confirmed that it is meant to show the homography assumption failing, and chose IMG_7972.
+6. **Our view on the predictions.** We judged that Set 1 would succeed and Set 2 would fail, and that the rest follows from the lectures (the homography assumption, the RANSAC iteration formula). On that basis we let the AI draft the sentences and accepted them unchanged before running.
+7. **We recorded the capture settings truthfully.** We did not remember locking exposure or focus, so we wrote "not locked".
+8. **We checked the results ourselves.** We opened the check-point tool to see where the points go (the final points were marked by the AI) and inspected the final Set 1 panorama (4721 × 1839).
+9. **We chose the deliverables.** A report in English and in Korean, and code and data in a public GitHub repository.
+
+</div>
+
+{{todo:Add what you read yourself and any error you found.}}
 
 <div class="small" markdown="1">
 
